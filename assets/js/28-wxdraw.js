@@ -9,10 +9,7 @@ var WX_MUL = [1, .55, 1, 1.6];
 function wxSeed(o) {
   var W = o.W, H = o.H, R = wxR, A = Math.max(.4, Math.min(3, W * H / 126000)), m = WX_MUL[o.pw] || 1, i;
   o.ps = []; o.sp = []; o.cl = []; o.stars = []; o.seg = null; o.ft = -1e9; o.next = performance.now() + 1500; o.lv = null; o.hp = [R() * 7, R() * 7];
-  if (wxSky(o) && o.night) for (i = 0; i < 40 * A; i++) {
-    var s = { x: R() * W, y: R() * H * .7, s: R(), ph: R() * 7 };
-    if (!wxNearIcon(o, s.x, s.y)) o.stars.push(s);
-  }
+  if (wxSky(o) && o.night) for (i = 0; i < 40 * A; i++) o.stars.push({ x: R() * W, y: R() * H * .7, s: R(), ph: R() * 7 });
   if (o.st === 'cloud') {
     var n = o.pw === 1 ? 3 : 7;
     for (i = 0; i < n; i++) {
@@ -90,7 +87,7 @@ function wxDraw(o, t, dt) {
   o.drawn = true;
   var K = k.kind, f = function (n) { return K[n] || WX_KINDS.soft[n]; };
   if (wxSky(o)) f(o.night ? 'night' : 'sky')(o, g, t, dt, k, st === 'sun' ? 1 : .6);
-  if (st === 'cloud') wxCloudsAside(o, g, dt, k, f('cloud'));
+  if (st === 'cloud') f('cloud')(o, g, t, dt, k);
   else if (st === 'fog') f('fog')(o, g, t, dt, k);
   else if (st === 'rain' || st === 'storm') f('rain')(o, g, t, dt, k, st === 'storm');
   else if (st === 'snow') f('snow')(o, g, t, dt, k);

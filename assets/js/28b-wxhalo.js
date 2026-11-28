@@ -1,7 +1,7 @@
 'use strict';
 // Солнце и луна фона погоды. В правом углу плитки стоит значок погоды (.wi), поэтому второй фигуры (диска, месяца,
 // циферблата) фон не рисует: значок сам читается светилом, а вокруг него — свечение и большие кольца в стиле темы
-// (ring в наборе форм). Облака и звёзды под значок не заходят.
+// (ring в наборе форм). Облака и звёзды проходят под значком, от фона его отделяет тень (.wi в tiles.css).
 
 // o.ib — прямоугольник значка в единицах макета (меряется в wxFit); деление на масштаб — если карточка увеличена.
 function wxIconBox(o) {
@@ -10,7 +10,6 @@ function wxIconBox(o) {
   var u = 2 / (a.width / o.cb.offsetWidth || 1), x = (b.left - a.left) * u - o.cb.clientLeft * 2, y = (b.top - a.top) * u - o.cb.clientTop * 2;
   o.ib = { x0: x, y0: y, x1: x + b.width * u, y1: y + b.height * u };
 }
-function wxNearIcon(o, x, y) { var b = o.ib; return x > b.x0 - 24 && x < b.x1 + 24 && y > b.y0 - 24 && y < b.y1 + 24; }
 
 // Ореол с центром в значке; f — доля яркости (в переменную облачность свет слабее). r — сторона значка.
 function wxHalo(o, g, t, k, night, f) {
@@ -29,21 +28,4 @@ function wxRings(g, t, h, dash) {
   if (dash) { g.setLineDash(dash); g.lineDashOffset = t / 300; }
   g.beginPath(); g.arc(h.x, h.y, h.r * 1.7, 0, 7); g.stroke();
   g.globalAlpha = .5; g.beginPath(); g.arc(h.x, h.y, h.r * 2.5, 0, 7); g.stroke();
-}
-
-// Облака рисуются отдельным слоем, чтобы растаять вокруг значка, не задев свечение под ними.
-function wxCloudsAside(o, g, dt, k, draw) {
-  if (!o.layer || o.layer.width !== o.W || o.layer.height !== o.H) o.layer = wxCanvas(o.W, o.H);
-  var lg = o.layer.getContext('2d'); lg.clearRect(0, 0, o.W, o.H);
-  draw(o, lg, 0, dt, k);
-  wxHole(o, lg);
-  g.drawImage(o.layer, 0, 0);
-}
-// Мягко стирает нарисованное вокруг значка: под ним пусто, дальше плавно возвращается.
-function wxHole(o, g) {
-  var b = o.ib, r = (b.x1 - b.x0) / 2, R = r * 2.2;
-  var gr = g.createRadialGradient(0, 0, r, 0, 0, R);
-  gr.addColorStop(0, 'rgba(0,0,0,1)'); gr.addColorStop(.35, 'rgba(0,0,0,.85)'); gr.addColorStop(1, 'rgba(0,0,0,0)');
-  g.save(); g.globalCompositeOperation = 'destination-out'; g.translate((b.x0 + b.x1) / 2, (b.y0 + b.y1) / 2);
-  g.fillStyle = gr; g.beginPath(); g.arc(0, 0, R, 0, 7); g.fill(); g.restore();
 }
