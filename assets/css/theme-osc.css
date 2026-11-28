@@ -22,7 +22,7 @@ body.theme-osc.tone-light {
 .theme-osc .hd .nm, .theme-osc .cr > .n { text-transform: uppercase; letter-spacing: .04em; font-weight: 400; }
 .theme-osc .num small { font-weight: 400; }
 .theme-osc .md .v { letter-spacing: 0; }
-.theme-osc.tone-dark .md .num, .theme-osc.tone-dark .cr > .v { text-shadow: 0 0 6px rgba(93, 255, 154, .35); }
+.theme-osc.tone-dark .md .num, .theme-osc.tone-dark .cr > .v { text-shadow: 0 0 6px rgba(93, 255, 154, .35), var(--sh); }
 /* подробности узким шрифтом: моноширинный в шапку не влезает */
 .theme-osc .hd .ax, .theme-osc .md .c2, .theme-osc .cr > .s:not(.num) { font-family: Bahnschrift, "Segoe UI", sans-serif; font-stretch: 87%; }
 

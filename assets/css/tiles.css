@@ -67,11 +67,14 @@
 .wr { display: flex; flex-direction: column; align-items: flex-end; justify-content: space-between; flex: none; }
 .wi { display: block; width: 48px; height: 48px; color: var(--text); }
 .wi svg { width: 100%; height: 100%; display: block; }
-/* тень по контуру значка: облака и звёзды проходят под ним; у табло и пикселей жёсткая, со сдвигом */
-.wi { filter: drop-shadow(0 1px 1px rgba(0, 0, 0, .5)) drop-shadow(0 3px 5px rgba(0, 0, 0, .45)); }
-.tone-light .wi { filter: drop-shadow(0 1px 1px rgba(20, 28, 51, .28)) drop-shadow(0 3px 5px rgba(20, 28, 51, .3)); }
-.theme-lcd .wi, .theme-pixel .wi { filter: drop-shadow(2px 2px 0 rgba(0, 0, 0, .5)); }
-.theme-lcd.tone-light .wi, .theme-pixel.tone-light .wi { filter: drop-shadow(2px 2px 0 rgba(20, 28, 51, .25)); }
+/* Тень одна на все карточки: текст и значки (графики и полосы без неё). Под значком погоды она отделяет его
+   от облаков. У табло и пикселей жёсткая, со сдвигом; тон меняет только цвет. */
+body { --shc: rgba(0, 0, 0, .5); --shc2: rgba(0, 0, 0, .45); --sh: 0 1px 1px var(--shc), 0 3px 5px var(--shc2); --shf: drop-shadow(0 1px 1px var(--shc)) drop-shadow(0 3px 5px var(--shc2)); }
+body.tone-light { --shc: rgba(20, 28, 51, .16); --shc2: rgba(20, 28, 51, .18); }
+body.theme-lcd, body.theme-pixel { --sh: 1px 1px 0 var(--shc); --shf: drop-shadow(1px 1px 0 var(--shc)); }
+body.theme-lcd.tone-light, body.theme-pixel.tone-light { --shc: rgba(20, 28, 51, .15); }
+.cb, .cr { text-shadow: var(--sh); }
+:where(.cb, .cr) svg:where(:not(.graph, .hist)) { filter: var(--shf); }
 .wfeel { font-size: 11px; line-height: 14px; color: var(--dim); white-space: nowrap; }
 .wdays { display: none; }
 .tile.w2.has-days .wdays { display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px; flex: none; }
