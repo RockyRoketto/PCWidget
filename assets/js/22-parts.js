@@ -102,7 +102,7 @@ function fillViz(kind) {
   if (kind === 'level') {
     var e = mk('<div class="fill"><i class="lvl"></i></div>'), li = e.firstChild;
     return { el: e, bg: true, set: function (o) {
-      li.style.height = 'calc(' + clamp(o.pct, 0, 100) + '% + 8px)';
+      li.style.height = clamp(o.pct, 0, 100) + '%';
       li.style.setProperty('--p', clamp(o.pct, 0, 100) + '%'); // тонкая плитка заливается вбок
     } };
   }
