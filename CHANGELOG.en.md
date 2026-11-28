@@ -2,6 +2,12 @@
 
 [Русский](CHANGELOG.md)
 
+## 1.5.2
+
+- Fill theme: the memory, Claude and focus timer tiles now fill to their full height, completely at 100%.
+- Weather: clouds and stars pass behind the icon; the dark spot around it is gone.
+- One soft shadow for text and icons on all tiles, in every theme.
+
 ## 1.5.1
 
 - Fixed: the widget crashed, and could then fail to start, with the Now playing tile enabled; the same bug affected Where the day went.
