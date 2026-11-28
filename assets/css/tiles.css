@@ -69,11 +69,12 @@
 .wi svg { width: 100%; height: 100%; display: block; }
 /* Тень одна на все карточки: текст и значки (графики и полосы без неё). Под значком погоды она отделяет его
    от облаков. У табло и пикселей жёсткая, со сдвигом; тон меняет только цвет. */
-body { --shc: rgba(0, 0, 0, .5); --shc2: rgba(0, 0, 0, .45); --sh: 0 1px 1px var(--shc), 0 3px 5px var(--shc2); --shf: drop-shadow(0 1px 1px var(--shc)) drop-shadow(0 3px 5px var(--shc2)); }
-body.tone-light { --shc: rgba(20, 28, 51, .16); --shc2: rgba(20, 28, 51, .18); }
-body.theme-lcd, body.theme-pixel { --sh: 1px 1px 0 var(--shc); --shf: drop-shadow(1px 1px 0 var(--shc)); }
-body.theme-lcd.tone-light, body.theme-pixel.tone-light { --shc: rgba(20, 28, 51, .15); }
+body { --shc: rgba(0, 0, 0, .28); --sh: 0 1px 4px var(--shc); --shf: drop-shadow(0 1px 4px var(--shc)); }
+body.tone-light { --shc: rgba(20, 28, 51, .12); }
+body.theme-lcd, body.theme-pixel { --shc: rgba(0, 0, 0, .3); --sh: 1px 1px 0 var(--shc); --shf: drop-shadow(1px 1px 0 var(--shc)); }
+body.theme-lcd.tone-light, body.theme-pixel.tone-light { --shc: rgba(20, 28, 51, .14); }
 .cb, .cr { text-shadow: var(--sh); }
+:where(.cb, .cr) svg { text-shadow: none; } /* у svg тень даёт фильтр, вторая от текста внутри (цифры часов) двоила */
 :where(.cb, .cr) svg:where(:not(.graph, .hist)) { filter: var(--shf); }
 .wfeel { font-size: 11px; line-height: 14px; color: var(--dim); white-space: nowrap; }
 .wdays { display: none; }
