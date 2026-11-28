@@ -2,6 +2,11 @@
 
 [Русский](CHANGELOG.md)
 
+## 1.5.3
+
+- The shadow under text and icons is now weaker and softer.
+- Analog clock: the dial numbers no longer have a double shadow.
+
 ## 1.5.2
 
 - Fill theme: the memory, Claude and focus timer tiles now fill to their full height, completely at 100%.
