@@ -4,101 +4,101 @@
 
 # PC Widget
 
-**Виджет на рабочий стол Windows: процессор, видеокарта, память, сеть и диски одним взглядом**
+**A Windows desktop widget: CPU, GPU, memory, network and disks at a glance**
 
-[![Версия](https://img.shields.io/github/v/release/RockyRoketto/PCWidget?label=%D0%B2%D0%B5%D1%80%D1%81%D0%B8%D1%8F&color=e9b872)](https://github.com/RockyRoketto/PCWidget/releases/latest)
-![Windows 10 и 11](https://img.shields.io/badge/Windows-10%20%7C%2011-4a4a52)
+[![Version](https://img.shields.io/github/v/release/RockyRoketto/PCWidget?label=version&color=e9b872)](https://github.com/RockyRoketto/PCWidget/releases/latest)
+![Windows 10 and 11](https://img.shields.io/badge/Windows-10%20%7C%2011-4a4a52)
 
-### [⬇ Скачать widget.exe](https://github.com/RockyRoketto/PCWidget/releases/latest/download/widget.exe)
+### [⬇ Download widget.exe](https://github.com/RockyRoketto/PCWidget/releases/latest/download/widget.exe)
 
-**Русский** · [English](README.en.md) · [Что нового](CHANGELOG.md)
+**English** · [Русский](README.ru.md) · [What's new](CHANGELOG.en.md)
 
 </div>
 
-<img src="media/themes.png" width="100%" alt="Семь тем: Лист, Прибор, Заливка, ЖК-табло, Осциллограф, Чертёж, Пиксели">
+<img src="media/themes.png" width="100%" alt="Seven themes: Sheet, Gauge, Fill, LCD, Oscilloscope, Blueprint, Pixels">
 
-Загрузка и температуры процессора и видеокарты, память, сеть, диски и процессы всегда на рабочем столе. Это один exe, который живёт в трее, а настраивается всё из самого виджета. Интерфейс на русском языке, на снимках примерные данные.
+CPU and GPU load and temperatures, memory, network, disks and processes, always on your desktop. It is a single exe that lives in the tray, and everything is configured from the widget itself. The interface is currently in Russian only; screenshots show sample data.
 
-[Как начать](#как-начать) · [Что показывает](#что-показывает) · [Оформление](#оформление) · [Часы и погода](#часы-и-погода) · [Игры](#игры) · [Обновление и удаление](#обновление-и-удаление) · [Приватность](#сеть-и-приватность)
+[Getting started](#getting-started) · [What it shows](#what-it-shows) · [Looks](#looks) · [Clock and weather](#clock-and-weather) · [Games](#games) · [Updates and removal](#updates-and-removal) · [Privacy](#network-and-privacy)
 
-## Как начать
+## Getting started
 
-1. Скачай `widget.exe` и запусти (Windows 10 или 11, 64-бит). Если Windows пишет «Неизвестный издатель» (у exe нет цифровой подписи), нажми «Подробнее» → «Выполнить в любом случае».
-2. Нажми «Установить». Программа скопируется в `Program Files\PCWidget`, появится в меню «Пуск», будет включаться вместе с Windows и сразу запустится. Ход установки и итог показаны на экране, скачанный файл потом можно удалить.
-3. Для температуры, частоты и мощности процессора установщик предложит драйвер [PawnIO](https://pawnio.eu/) (ставится через `winget`, можно и позже из меню). Без него остальное работает, а этих показаний просто нет.
+1. Download `widget.exe` and run it (Windows 10 or 11, 64-bit). If Windows says "Unknown publisher" (the exe is not code-signed), click "More info" → "Run anyway".
+2. Click «Установить» (Install). The program copies itself to `Program Files\PCWidget`, appears in the Start menu, starts with Windows and launches right away. Progress and the result are shown on screen; you can delete the downloaded file afterwards.
+3. For CPU temperature, clock and power the installer offers the [PawnIO](https://pawnio.eu/) driver (installed through `winget`; you can also do it later from the menu). Without it everything else works, those readings are simply absent.
 
-Настройки открываются правой кнопкой по виджету или по значку возле часов. Там же выключается автозапуск. Чтобы запустить без установки, добавь ключ `--portable`.
+Settings open by right-clicking the widget or its tray icon. Autostart can be turned off there. To run without installing, pass `--portable`.
 
-**Что нужно.** WebView2 Runtime (в Windows 11 уже есть), .NET Framework 4 (в Windows уже есть) и права администратора: без них не прочитать датчики процессора. Плитка GPU работает с видеокартами NVIDIA с драйвером, без неё на плитке написано «Нет данных».
+**Requirements.** WebView2 Runtime (preinstalled on Windows 11), .NET Framework 4 (preinstalled on Windows) and administrator rights: CPU sensors cannot be read without them. The GPU tile needs an NVIDIA card with its driver; without one it says «Нет данных» (No data).
 
-## Возможности
+## Features
 
-### Что показывает
+### What it shows
 
-Только нужное: любую плитку можно включить, скрыть или переставить. Включённая плитка видна всегда: пока данных нет, на ней название и подсказка, например «Выбери город в настройках» или «Ничего не играет».
+Only what you need: any tile can be turned on, hidden or moved. An enabled tile is always visible: while there is no data it shows its name and a hint, such as «Выбери город в настройках» (choose a city in settings) or «Ничего не играет» (nothing is playing).
 
-- CPU, GPU, память, сеть (скорость, пинг, трафик за день и месяц), диски, топ процессов, пики за сессию, время работы ПК.
-- По желанию: часы, календарь, погода, энергия, фокус-таймер, «Сейчас играет», «Куда ушёл день» и лимиты Claude Code.
-- **Сейчас играет:** то, что Windows показывает в системном окне громкости (браузеры и плееры): название, автор, обложка, ход трека и кнопки, которые разрешает источник. Если источников несколько, щелчок по имени переключает их. В Колонке, Полоске и Квадрате это строка, щелчок по ней ставит на паузу и пускает дальше.
-- **Куда ушёл день:** сколько времени сегодня какая программа была на переднем плане. Названия обычные, а не имена exe (игры из Steam и Epic называются как в библиотеке), рядом значок программы. Без мыши и клавиатуры дольше 5 минут счёт останавливается, если на экране не идёт видео или игра на весь экран. В настройках плитки программе можно дать своё название.
-- **Энергия:** расход процессора и видеокарты в Вт·ч за день и месяц, стоимость по твоему тарифу. Остальные части ПК не учитываются.
-- **Фокус:** таймер помидоро со звуком и уведомлением.
-- **Тревоги:** пороги температуры и заполнения, по желанию уведомления Windows.
+- CPU, GPU, memory, network (speed, ping, daily and monthly traffic), disks, top processes, session peaks, uptime.
+- Optional: clock, calendar, weather, energy, focus timer, Now playing, Where the day went and Claude Code limits.
+- **Now playing:** what Windows shows in its volume flyout (browsers and media players): title, artist, cover art, track progress and the buttons the source allows. With several sources, click the name to switch between them. In Column, Strip and Square it is a row; click it to pause and resume.
+- **Where the day went** («Куда ушёл день»): how long each program was in the foreground today. Programs show real names instead of exe names (Steam and Epic games are named as in the library) with their icons. After 5 minutes without mouse or keyboard input counting stops, unless a video or a fullscreen game is on screen. In the tile settings you can give a program your own name.
+- **Energy:** CPU and GPU consumption in Wh per day and month, with the cost at your tariff. Other PC parts are not counted.
+- **Focus:** a pomodoro timer with sound and a notification.
+- **Alerts:** temperature and usage thresholds, optional Windows notifications.
 
-### Оформление
+### Looks
 
-Семь тем, у каждой светлый, тёмный вариант и «как в Windows».
+Seven themes, each in light, dark and "follow Windows".
 
-- «Лист» (стекло), «Прибор» (шкалы с делениями), «Заливка» (цветной градиент), «ЖК-табло» (сегментные цифры), «Осциллограф», «Чертёж», «Пиксели». Свой цвет для любой плитки.
-- Режимы: Панель, Широкая, Колонка, Полоска, Квадрат. Режим и размер выбираешь ты.
-- Плитки перетаскиваются мышью, бывают в половину или во всю ширину, часть из них ещё и тонкими.
-- Виджет прилипает к краям и середине экрана и к краям окон.
-- До шести профилей оформления, перенос через файл.
+- Sheet (glass), Gauge (segmented scales), Fill (color gradient), LCD (segmented digits), Oscilloscope, Blueprint, Pixels. Any tile can have its own color.
+- Modes: Panel, Wide, Column, Strip, Square. You choose the mode and size.
+- Drag tiles with the mouse, make them half or full width; some can also be thin.
+- The widget snaps to screen edges, screen center lines and window edges.
+- Up to six appearance profiles, transferable as a file.
 
-<img src="media/modes.png" width="100%" alt="Режимы: Широкая, Колонка, Квадрат, Полоска">
+<img src="media/modes.png" width="100%" alt="Modes: Wide, Column, Square, Strip">
 
-Виджет лежит на рабочем столе и остаётся после Win+D, может быть поверх всех окон, меняет масштаб, есть защита от выгорания экрана.
+The widget sits on the desktop and survives Win+D, can be always on top, scales, and protects against screen burn-in.
 
-### Часы и погода
+### Clock and weather
 
-- Часы и календарь: по несколько видов в стиле каждой темы.
-- Погода: сейчас и на неделю, с анимированным фоном (отключается).
-- По желанию: столбики загрузки по потокам CPU, карта памяти по процессам и значок вентилятора видеокарты (в настройках соответствующей плитки).
+- Clock and calendar: several faces matching each theme.
+- Weather: now and for the week, with an animated background (can be turned off).
+- Optional: per-thread CPU bars, a memory map by process and a GPU fan icon (in the settings of that tile).
 
-<img src="media/features.png" width="100%" alt="Часы, календарь, погода, потоки CPU и карта памяти">
+<img src="media/features.png" width="100%" alt="Clock, calendar, weather, CPU threads and memory map">
 
-### Игры
+### Games
 
-- **Игровой режим:** FPS, 1% low и время кадра поверх игры в окне или в окне без рамки (Ctrl+Shift+F). Без внедрения в игру; эксклюзивный полный экран перекрыть нельзя.
-- **Итог игры:** после игры карточка с FPS, 1% low, фризами, пиками температур и расходом энергии; её можно сохранить картинкой.
+- **Game mode:** FPS, 1% low and frame time over a windowed or borderless game (Ctrl+Shift+F). Nothing is injected into the game; exclusive fullscreen cannot be overlaid.
+- **Game summary:** after a game, a card with FPS, 1% low, stutters, peak temperatures and energy used; it can be saved as an image.
 
-<img src="media/game.png" width="100%" alt="Карточка итога игры">
+<img src="media/game.png" width="100%" alt="Game summary card">
 
-## Обновление и удаление
+## Updates and removal
 
-Виджет вскоре после запуска, раз в час и при открытии настроек проверяет, нет ли новой версии на GitHub. Если есть, над плитками появляется жёлтая полоса «Обновить до …»: нажми на неё (или «Настройки → Система → О программе → Обновить») и подтверди. Виджет скачает новую версию (ход загрузки виден в окне), сверит контрольную сумму и перезапустится; настройки сохранятся. Без твоего согласия ничего не скачивается. Проверку можно выключить там же.
+Shortly after start, every hour and when you open the settings the widget checks GitHub for a new version. If there is one, a yellow update bar appears above the tiles: click it (or use «Настройки → Система → О программе → Обновить») and confirm. The widget downloads the new version (progress is shown), verifies its checksum and restarts; settings are kept. Nothing is downloaded without your consent. The check can be turned off in the same place.
 
-Удалить: «Настройки → Система → Удалить…», пункт меню «Удалить PC Widget…» или «Приложения и возможности» в Windows. Настройки остаются в `%APPDATA%\pcwidget`, распакованные библиотеки датчиков в `%LOCALAPPDATA%\pcwidget`; эти папки можно удалить вручную. Драйвер PawnIO удаляется отдельно.
+To remove it, use «Настройки → Система → Удалить…» (Settings → System → Remove), the menu item «Удалить PC Widget…» or "Apps & features" in Windows. Settings remain in `%APPDATA%\pcwidget` and the unpacked sensor libraries in `%LOCALAPPDATA%\pcwidget`; delete these folders by hand if you wish. The PawnIO driver is removed separately.
 
-## Сеть и приватность
+## Network and privacy
 
-Телеметрии нет. В сеть виджет обращается только так:
+There is no telemetry. The widget only connects to:
 
-| Куда | Зачем | Когда |
+| Where | Why | When |
 |---|---|---|
-| `1.1.1.1:443` | пинг и потери (только соединение, данные не передаются) | раз в 5 секунд |
-| `api.github.com`, `github.com` | проверка новой версии и её скачивание по твоему согласию | после запуска, раз в час и при открытии настроек; можно выключить |
-| `open-meteo.com` | погода по названию города | только если включена плитка «Погода» |
+| `1.1.1.1:443` | ping and packet loss (connection only, no data sent) | every 5 seconds |
+| `api.github.com`, `github.com` | checking for a new version, and downloading it with your consent | after start, every hour and when you open the settings; can be turned off |
+| `open-meteo.com` | weather for the city you type in | only while the weather tile is enabled |
 
-**Плитка «Куда ушёл день»** по умолчанию выключена и считает только пока включена. Хранит на этом ПК названия программ, их значки и секунды за сегодня (`%APPDATA%\pcwidget\day.json`); заголовки окон и сайты не записываются, в сеть эти данные не уходят.
+**The Where the day went tile** is off by default and counts only while enabled. It keeps program names, their icons and today's seconds on this PC (`%APPDATA%\pcwidget\day.json`); window titles and websites are not recorded, and none of this leaves the PC.
 
-**Плитка Claude** по умолчанию выключена. Она читает локальные файлы Claude Code в `~/.claude` (журналы, чтобы считать токены, и список сессий). Токен входа не читается, в сеть плитка не ходит. Кнопка «Подключить лимиты» добавляет небольшой мод в `~/.claude/skills/pcwidget-limits`; кнопка «Отключить» или удаление виджета его убирают.
+**The Claude tile** is off by default. It reads local Claude Code files in `~/.claude` (logs, to count tokens, and the session list). It does not read your login token and makes no network requests. The button that connects usage limits adds a small mod to `~/.claude/skills/pcwidget-limits`; disconnecting or uninstalling the widget removes it.
 
-## Для разработчиков
+## For developers
 
-Один exe на Go без CGO: собственное Win32-окно с WebView2. Раз в секунду Go отправляет показатели в страницу (HTML, CSS, JavaScript из `assets/`, всё вшито в exe). Температуры CPU читает маленький помощник на C#, который собирается на месте штатным `csc.exe` и использует LibreHardwareMonitorLib. Видеокарту опрашивает `nvidia-smi`.
+A single Go exe without CGO: a custom Win32 window hosting WebView2. Once a second Go sends the readings to the page (HTML, CSS and JavaScript from `assets/`, all embedded in the exe). CPU sensors are read by a small C# helper, compiled on the machine with the built-in `csc.exe`, using LibreHardwareMonitorLib. The GPU is queried through `nvidia-smi`.
 
-Нужны Go (версия из `go.mod`) и PowerShell.
+You need Go (version as in `go.mod`) and PowerShell.
 
 ```powershell
 go install github.com/tc-hib/go-winres@latest
@@ -108,9 +108,9 @@ go install github.com/tc-hib/go-winres@latest
 ./scripts/build.ps1
 ```
 
-Скрипт запускает тесты, скачивает релиз LibreHardwareMonitor, добавляет иконку с манифестом и кладёт результат в `dist/widget.exe`. Без `go-winres` exe соберётся без иконки и манифеста.
+The script runs the tests, downloads the LibreHardwareMonitor release, adds the icon and manifest, and writes `dist/widget.exe`. Without `go-winres` the exe is built without them.
 
-Лицензия [MIT](LICENSE). Сторонние компоненты и их лицензии перечислены в [THIRD-PARTY.md](THIRD-PARTY.md). Проект независимый и не связан с Anthropic, NVIDIA, Microsoft и авторами LibreHardwareMonitor и PawnIO. Названия принадлежат их владельцам.
+[MIT](LICENSE) license. Third-party components and their licenses are listed in [THIRD-PARTY.md](THIRD-PARTY.md). This is an independent project, not affiliated with Anthropic, NVIDIA, Microsoft, or the authors of LibreHardwareMonitor and PawnIO. All names belong to their owners.
 
 ---
 
