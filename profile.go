@@ -102,7 +102,7 @@ func parseProfile(b []byte, fallback string) (profile, error) {
 		name = cleanProfileName(fallback)
 	}
 	if name == "" {
-		name = "Профиль"
+		name = tr("Профиль")
 	}
 	return profile{Name: name, Cfg: cfg}, nil
 }

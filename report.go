@@ -31,7 +31,7 @@ func buildReportPage() (string, error) {
 		}
 		js += part
 	}
-	return strings.Replace(string(idx), "/*{{JS}}*/", js, 1), nil
+	return localizePage(strings.Replace(string(idx), "/*{{JS}}*/", js, 1)), nil
 }
 
 func lastReportPath() string {
@@ -88,7 +88,7 @@ func reportFileName(game string, endMs int64) string {
 		return r
 	}, strings.TrimSuffix(game, ".exe"))
 	if name = strings.TrimSpace(name); name == "" {
-		name = "Игра"
+		name = tr("Игра")
 	}
 	return name + " " + time.UnixMilli(endMs).Format("2006-01-02 15-04") + ".png"
 }

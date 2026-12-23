@@ -119,7 +119,7 @@ func registerGameKey() {
 		return
 	}
 	if r, _, _ := pRegHotKey.Call(ov.hwnd, ovHotkeyID, uintptr(mods), uintptr(vk)); r == 0 {
-		ov.keyErr = "Сочетание " + key + " уже занято другой программой"
+		ov.keyErr = tr("Сочетание ") + key + tr(" уже занято другой программой")
 	}
 }
 

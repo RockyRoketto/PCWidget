@@ -15,6 +15,8 @@ type Settings struct {
 	Anchor  *anchor `json:"anchor,omitempty"`
 	Theme   string  `json:"theme"`
 	Topmost bool    `json:"topmost"`
+	// Lang: "ru", "en" или пусто — по языку Windows (i18n.go).
+	Lang string `json:"lang,omitempty"`
 	// Autostart: nil = ещё не выбирали (по умолчанию включён). AutostartKey — с чем создана задача.
 	Autostart    *bool  `json:"autostart,omitempty"`
 	AutostartKey string `json:"autostartKey,omitempty"`

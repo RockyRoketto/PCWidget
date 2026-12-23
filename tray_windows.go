@@ -137,9 +137,9 @@ func showNativeMenu() {
 	m, _, _ := pCreatePopupMenu.Call()
 	defer pDestroyMenu.Call(m) // подменю уничтожаются вместе с родителем
 
-	toggleText := "Скрыть"
+	toggleText := tr("Скрыть")
 	if !app.visible {
-		toggleText = "Показать"
+		toggleText = tr("Показать")
 	}
 	topFlags := uintptr(mfString)
 	if app.settings.Topmost {
@@ -147,34 +147,34 @@ func showNativeMenu() {
 	}
 	curMode := app.brief.Mode
 	pAppendMenu.Call(m, mfString, cmdToggle, uintptr(unsafe.Pointer(utf16(toggleText))))
-	pAppendMenu.Call(m, mfPopup, submenu(cmdMode, modeText, modeKeys, curMode), uintptr(unsafe.Pointer(utf16("Размер"))))
-	pAppendMenu.Call(m, mfPopup, submenu(cmdTheme, themeText, themeKeys, app.brief.Theme), uintptr(unsafe.Pointer(utf16("Тема"))))
+	pAppendMenu.Call(m, mfPopup, submenu(cmdMode, trAll(modeText), modeKeys, curMode), uintptr(unsafe.Pointer(utf16(tr("Размер")))))
+	pAppendMenu.Call(m, mfPopup, submenu(cmdTheme, trAll(themeText), themeKeys, app.brief.Theme), uintptr(unsafe.Pointer(utf16(tr("Тема")))))
 	profs := profileNames()
 	if len(profs) > 0 {
-		pAppendMenu.Call(m, mfPopup, submenu(cmdProfile, profs, profs, ""), uintptr(unsafe.Pointer(utf16("Профиль"))))
+		pAppendMenu.Call(m, mfPopup, submenu(cmdProfile, profs, profs, ""), uintptr(unsafe.Pointer(utf16(tr("Профиль")))))
 	}
-	pAppendMenu.Call(m, mfString, cmdSettings, uintptr(unsafe.Pointer(utf16("Настройки…"))))
-	pAppendMenu.Call(m, topFlags, cmdTopmost, uintptr(unsafe.Pointer(utf16("Поверх всех окон"))))
-	pAppendMenu.Call(m, checkIf(ov.on), cmdGame, uintptr(unsafe.Pointer(utf16("Игровой режим"))))
+	pAppendMenu.Call(m, mfString, cmdSettings, uintptr(unsafe.Pointer(utf16(tr("Настройки…")))))
+	pAppendMenu.Call(m, topFlags, cmdTopmost, uintptr(unsafe.Pointer(utf16(tr("Поверх всех окон")))))
+	pAppendMenu.Call(m, checkIf(ov.on), cmdGame, uintptr(unsafe.Pointer(utf16(tr("Игровой режим")))))
 	if loadLastReport() != nil {
-		pAppendMenu.Call(m, mfString, cmdLastGame, uintptr(unsafe.Pointer(utf16("Итог последней игры"))))
+		pAppendMenu.Call(m, mfString, cmdLastGame, uintptr(unsafe.Pointer(utf16(tr("Итог последней игры")))))
 	}
 	pAppendMenu.Call(m, mfSeparator, 0, 0)
 	if hub.available() && !pawnInstalled() {
-		pAppendMenu.Call(m, mfString, cmdPawn, uintptr(unsafe.Pointer(utf16("Поставить драйвер для температуры CPU…"))))
+		pAppendMenu.Call(m, mfString, cmdPawn, uintptr(unsafe.Pointer(utf16(tr("Поставить драйвер для температуры CPU…")))))
 	}
 	if installed() {
 		autoFlags := uintptr(mfString)
 		if app.settings.autostartEnabled() {
 			autoFlags |= mfChecked
 		}
-		pAppendMenu.Call(m, autoFlags, cmdAutostart, uintptr(unsafe.Pointer(utf16("Запускать при старте Windows"))))
-		pAppendMenu.Call(m, mfString, cmdUninstall, uintptr(unsafe.Pointer(utf16("Удалить PC Widget…"))))
+		pAppendMenu.Call(m, autoFlags, cmdAutostart, uintptr(unsafe.Pointer(utf16(tr("Запускать при старте Windows")))))
+		pAppendMenu.Call(m, mfString, cmdUninstall, uintptr(unsafe.Pointer(utf16(tr("Удалить PC Widget…")))))
 	} else {
-		pAppendMenu.Call(m, mfString, cmdInstall, uintptr(unsafe.Pointer(utf16("Установить (автозапуск)…"))))
+		pAppendMenu.Call(m, mfString, cmdInstall, uintptr(unsafe.Pointer(utf16(tr("Установить (автозапуск)…")))))
 	}
 	pAppendMenu.Call(m, mfSeparator, 0, 0)
-	pAppendMenu.Call(m, mfString, cmdExit, uintptr(unsafe.Pointer(utf16("Выход"))))
+	pAppendMenu.Call(m, mfString, cmdExit, uintptr(unsafe.Pointer(utf16(tr("Выход")))))
 
 	var p point
 	pGetCursorPos.Call(uintptr(unsafe.Pointer(&p)))

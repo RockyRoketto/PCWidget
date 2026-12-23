@@ -117,11 +117,11 @@ func mediaName(aumid string) string {
 	s = strings.TrimSuffix(strings.TrimSuffix(s, ".exe"), ".EXE")
 	key := strings.ToLower(s)
 	if n, ok := mediaNames[key]; ok {
-		return n
+		return tr(n)
 	}
 	if i := strings.LastIndexByte(key, '.'); i >= 0 { // Microsoft.ZuneMusic, SpotifyAB.SpotifyMusic
 		if n, ok := mediaNames[key[i+1:]]; ok {
-			return n
+			return tr(n)
 		}
 		s = s[i+1:]
 	}

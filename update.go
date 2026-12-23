@@ -38,7 +38,7 @@ func parseRelease(b []byte) (release, error) {
 	}
 	ver := strings.TrimPrefix(r.Tag, "v")
 	if _, ok := parseVersion(ver); !ok {
-		return release{}, errors.New("непонятный номер версии")
+		return release{}, errors.New(tr("непонятный номер версии"))
 	}
 	for _, a := range r.Assets {
 		if a.Name != exeName {
@@ -46,14 +46,14 @@ func parseRelease(b []byte) (release, error) {
 		}
 		sum, ok := strings.CutPrefix(strings.ToLower(a.Digest), "sha256:")
 		if raw, err := hex.DecodeString(sum); !ok || err != nil || len(raw) != 32 {
-			return release{}, errors.New("у файла нет контрольной суммы")
+			return release{}, errors.New(tr("у файла нет контрольной суммы"))
 		}
 		if !strings.HasPrefix(a.URL, downloadBase) || strings.Contains(a.URL, "..") {
-			return release{}, errors.New("чужой адрес файла")
+			return release{}, errors.New(tr("чужой адрес файла"))
 		}
 		return release{Version: ver, URL: a.URL, SHA256: sum}, nil
 	}
-	return release{}, errors.New("в выпуске нет " + exeName)
+	return release{}, errors.New(tr("в выпуске нет ") + exeName)
 }
 
 // parseVersion: «1.2» или «1.2.3» -> числа.

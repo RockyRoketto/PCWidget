@@ -81,7 +81,7 @@ function kcBlocks(c, w, h) {
 
 var CAL_K = {
   sheet: [
-    { k: 'sh1', extra: function (c) { var s = c.s; return '<div class="kx-t"><span><b>' + s.wk + '-я</b> неделя</span> · <span><b>' + s.doy + '-й</b> день года</span> · <span>' + kcLeft(s.nd - s.D) + '</span></div>'; } },
+    { k: 'sh1', extra: function (c) { var s = c.s; return '<div class="kx-t"><span>' + (EN ? 'week <b>' + s.wk + '</b></span> · <span>day <b>' + s.doy + '</b></span>' : '<b>' + s.wk + '-я</b> неделя</span> · <span><b>' + s.doy + '-й</b> день года</span>') + ' · <span>' + kcLeft(s.nd - s.D) + '</span></div>'; } },
     { k: 'sh2', wide: 1, extra: function (c, w, h) {
       var p = kcPeriod(c);
       return '<div class="kx-bar"><div class="kbr"><i style="width:' + kcPct(c) + '%"></i></div>' + (h >= 24 ? '<div class="lb">' + p.labs.map(function (x) { return '<span>' + x + '</span>'; }).join('') + '</div>' : '') +

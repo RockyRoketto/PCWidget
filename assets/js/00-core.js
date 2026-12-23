@@ -1,4 +1,5 @@
 'use strict';
+var EN = false; // Go ставит true в английской сборке страницы (i18n.go)
 // Общие состояние и хелперы. Файлы js/ склеиваются по алфавиту.
 
 function $(s, r) { return (r || document).querySelector(s); }
@@ -167,7 +168,7 @@ function syncDay() { post('day:' + (Object.keys(MODES).some(function (m) { retur
 function syncMedia() { post('media:' + (CFG && isOn(CFG.mode, 'media') ? 1 : 0)); }
 
 // ---- форматирование: десятичная запятая, единица отдельно ----
-function dec(v, n) { return v.toFixed(n).replace('.', ','); }
+function dec(v, n) { return EN ? v.toFixed(n) : v.toFixed(n).replace('.', ','); }
 function num(v) { return v < 10 ? dec(v, 1) : String(Math.round(v)); }
 function rateParts(bps) { // байт/с -> [число, единица]
   var k = bps / 1024;
@@ -188,7 +189,7 @@ function whParts(wh) { return wh < 1000 ? [String(Math.round(wh)), 'Вт·ч'] :
 function costText(wh) {
   if (!CFG.tariff) return '';
   var r = CFG.tariff * wh / 1000;
-  return (r < 10 ? dec(r, 1) : String(Math.round(r))) + ' ₽';
+  return (r < 10 ? dec(r, 1) : String(Math.round(r))) + (EN ? '' : ' ₽');
 }
 function energyText(wh) { var c = costText(wh); return whParts(wh).join(' ') + (c ? ' · ' + c : ''); }
 function uptimeText(sec) {

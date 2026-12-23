@@ -19,6 +19,8 @@ func main() {
 	// его процессы переживают виджет и мешали бы удалению папки.
 	_ = os.Chdir(os.TempDir())
 
+	langEN = systemEnglish(loadSettings().Lang)
+
 	switch cliMode(os.Args[1:]) {
 	case "install":
 		runInstall()
@@ -38,10 +40,10 @@ func main() {
 	}
 	page, err := buildPage()
 	if err != nil {
-		fatal("Ошибка сборки интерфейса: " + err.Error())
+		fatal(tr("Ошибка сборки интерфейса: ") + err.Error())
 	}
 	if !createUI(loadSettings(), page) {
-		fatal("Не удалось создать окно. Нужен WebView2 Runtime (на Windows 11 он есть всегда):\nhttps://developer.microsoft.com/microsoft-edge/webview2/")
+		fatal(tr("Не удалось создать окно. Нужен WebView2 Runtime (на Windows 11 он есть всегда):\nhttps://developer.microsoft.com/microsoft-edge/webview2/"))
 	}
 	initGame()
 	go syncAutostart()
@@ -72,7 +74,8 @@ func statsLoop(col *collector) {
 
 // singleInstance: второй экземпляр просто завершается.
 func singleInstance() bool {
-	_, err := windows.CreateMutex(nil, false, windows.StringToUTF16Ptr(`Local\pcwidget-single-instance`))
+	h, err := windows.CreateMutex(nil, false, windows.StringToUTF16Ptr(`Local\pcwidget-single-instance`))
+	instanceMutex = h
 	return err != windows.ERROR_ALREADY_EXISTS
 }
 

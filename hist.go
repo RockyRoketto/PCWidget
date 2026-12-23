@@ -15,7 +15,7 @@ func buildHistPage() (string, error) {
 	if err != nil {
 		return "", err
 	}
-	return strings.Replace(string(idx), "/*{{CSS}}*/", css, 1), nil
+	return localizePage(strings.Replace(string(idx), "/*{{CSS}}*/", css, 1)), nil
 }
 
 // histPos ставит карточку w×h у виджета win напротив плитки tile: слева, справа, сверху или снизу,

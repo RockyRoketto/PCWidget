@@ -175,7 +175,7 @@ func createSettingsWindow() bool {
 	wc.class = utf16(setClass)
 	pRegisterClassEx.Call(uintptr(unsafe.Pointer(&wc)))
 	h, _, _ := pCreateWindowEx.Call(wsExToolWindow|wsExTopmost, uintptr(unsafe.Pointer(wc.class)),
-		uintptr(unsafe.Pointer(utf16("PC Widget: настройки"))), wsPopup, 0, 0, setCSSW, setCSSH, 0, 0, hInst, 0)
+		uintptr(unsafe.Pointer(utf16(tr("PC Widget: настройки")))), wsPopup, 0, 0, setCSSW, setCSSH, 0, 0, hInst, 0)
 	set.hwnd = h
 	return h != 0
 }

@@ -96,7 +96,7 @@ func setClaudeMod(on bool) {
 	claudeModErr = ""
 	if err != nil {
 		logf("claude mod: %v", err)
-		claudeModErr = err.Error()
+		claudeModErr = tr(err.Error())
 	}
 	sendSys()
 }

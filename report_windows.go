@@ -130,7 +130,7 @@ func createReportWindow() bool {
 	wc.class = utf16(reportClass)
 	pRegisterClassEx.Call(uintptr(unsafe.Pointer(&wc)))
 	h, _, _ := pCreateWindowEx.Call(wsExToolWindow|wsExTopmost, uintptr(unsafe.Pointer(wc.class)),
-		uintptr(unsafe.Pointer(utf16("PC Widget: итог игры"))), wsPopup, 0, 0, reportCSSW, reportCSSH, 0, 0, hInst, 0)
+		uintptr(unsafe.Pointer(utf16(tr("PC Widget: итог игры")))), wsPopup, 0, 0, reportCSSW, reportCSSH, 0, 0, hInst, 0)
 	if h == 0 {
 		return false
 	}
@@ -200,14 +200,14 @@ func saveReportPicture(dataURL string) {
 	}
 	report.saving = true
 	defer func() { report.saving = false }()
-	path := fileDialogOf(report.hwnd, true, "Сохранить картинку", reportFileName(report.data.Name, report.data.End), "Картинка PNG (*.png)\x00*.png", "png")
+	path := fileDialogOf(report.hwnd, true, tr("Сохранить картинку"), reportFileName(report.data.Name, report.data.End), tr("Картинка PNG (*.png)")+"\x00"+"*.png", "png")
 	if path == "" {
 		return
 	}
-	msg := "Сохранено"
+	msg := tr("Сохранено")
 	if err := os.WriteFile(path, b, 0o644); err != nil {
 		logf("report save: %v", err)
-		msg = "Файл не записан"
+		msg = tr("Файл не записан")
 	}
 	if report.cr != nil {
 		q, _ := json.Marshal(msg)

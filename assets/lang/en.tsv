@@ -1,0 +1,551 @@
+Лист	Sheet
+Прибор	Gauge
+Заливка	Fill
+ЖК-табло	LCD
+Осциллограф	Scope
+Чертёж	Blueprint
+Пиксели	Pixels
+Как в Windows	Match Windows
+Тёмная	Dark
+Светлая	Light
+Панель	Panel
+Широкая	Wide
+Колонка	Column
+Полоска	Strip
+Квадрат	Square
+Цифры	Digits
+Стрелки	Hands
+Минимал	Minimal
+Кольцо	Ring
+Тонкие	Thin
+Полоса дня	Day bar
+Хронограф	Chrono
+Барабаны	Drums
+Шкала	Scale
+Сектор	Sector
+Плотный	Bold
+Налив	Pour
+Уровни	Levels
+Ана-диги	Ana-digi
+Точки	Dots
+Сегменты	Segments
+Наручные	Wrist
+Луч	Beam
+Вектор	Vector
+Экран	Screen
+Развёртка	Sweep
+Деталь	Part
+Угломер	Protractor
+Штамп	Stamp
+Размер	Size
+Круг	Round
+Блоки	Blocks
+Полоса	Bar
+Классика	Classic
+Обычные	Regular
+День	Day
+Неделя	Week
+Месяц	Month
+Тонкий	Thin
+Пилюли	Pills
+Инверсия	Inverted
+Курсоры	Cursors
+Размеры	Dimensions
+Обычный	Regular
+Сияние	Aurora
+Закат	Sunset
+Море	Sea
+Ягода	Berry
+Мята	Mint
+КБ/с	KB/s
+МБ/с	MB/s
+ГБ/с	GB/s
+ТБ	TB
+ГБ	GB
+МБ	MB
+Вт·ч	Wh
+кВт·ч	kWh
+ д 	d 
+ ч	 h
+ ч 	 h 
+ мин	 min
+Часы	Clock
+Погода	Weather
+Календарь	Calendar
+Память	Memory
+Сеть	Network
+Энергия	Energy
+Диски	Disks
+Сейчас играет	Now playing
+Куда ушёл день	Screen time
+Процессы	Processes
+Пик за сессию	Peaks
+ПК включён	PC uptime
+Фокус	Focus
+Приём	Download
+Отдача	Upload
+Пинг	Ping
+Диски: обмен	Disk I/O
+Место	Space
+Claude, 5 ч	Claude, 5 h
+Claude, нед.	Claude, week
+Профиль	Profile
+Температура CPU	CPU temperature
+Температура GPU	GPU temperature
+Заполненность диска	Disk usage
+Лимит Claude	Claude limit
+Температура CPU 	CPU temperature 
+Температура GPU 	GPU temperature 
+Память занята на 	Memory used: 
+Диск 	Disk 
+ заполнен на 	 is full: 
+Лимит Claude израсходован на 	Claude limit used: 
+Прочее	Other
+ ГБ	 GB
+пн	mo
+вт	tu
+ср	we
+чт	th
+пт	fr
+сб	sa
+вс	su
+день прошёл на 	day passed: 
+ВС	SU
+ПН	MO
+ВТ	TU
+СР	WE
+ЧТ	TH
+ПТ	FR
+СБ	SA
+<span class="os-ch">CH1 · ВРЕМЯ</span><span class="os-sweep" style="left:	<span class="os-ch">CH1 · TIME</span><span class="os-sweep" style="left:
+ с · 	 s · 
+"><div class="tm"><small>время</small><b style="font-size:	"><div class="tm"><small>time</small><b style="font-size:
+дата	date
+сек	sec
+день	day
+масштаб	scale
+<span class="bp-pos">Поз. 1 — время</span><div class="bp-big" style="font-size:	<span class="bp-pos">Item 1 — time</span><div class="bp-big" style="font-size:
+осталось 	left: 
+дня	days
+дней	days
+последний день	last day
+ ДН</text>	 D</text>
+<div class="kx-dr"><span><small>НЕД</small>	<div class="kx-dr"><span><small>WK</small>
+</span><span><small>ДЕНЬ</small>	</span><span><small>DAY</small>
+<span><small>ОСТ</small>	<span><small>LEFT</small>
+">нед 	">wk 
+">день 	">day 
+ из 7	 of 7
+ из 	 of 
+<div class="kx-sg"><span>НЕД 	<div class="kx-sg"><span>WK 
+</span><span>ДЕНЬ 	</span><span>DAY 
+<div class="kx-bx"><span>НЕД 	<div class="kx-bx"><span>WK 
+<span>ОСТ 	<span>LEFT 
+НЕД	WK
+МЕС	MON
+ · Y Н	 · Y W
+<span>Н 	<span>W 
+<small>ДАТА</small>	<small>DATE</small>
+<div class="c"><small>ДЕНЬ</small><b>	<div class="c"><small>DAY</small><b>
+<div class="kx-st"><span><small>НЕД</small>	<div class="kx-st"><span><small>WK</small>
+<div class="kx-px3"><span>НЕД 	<div class="kx-px3"><span>WK 
+</span></span><span class="lbl">вентилятор<b></b></span></span>	</span></span><span class="lbl">fan<b></b></span></span>
+Вентилятор 	Fan 
+ ГГц	 GHz
+ Вт	 W
+ПК включён 	PC on for 
+от 	from 
+ до 	 to 
+ощущается 	feels like 
+ощ. 	feels 
+Ощущается 	Feels like 
+из 	of 
+ · подк. 	 · conn. 
+">пинг 	">ping 
+ мс</span>	 ms</span>
+ · <span class="hot">потери 	 · <span class="hot">loss 
+пик 	peak 
+сегодня<br>	today<br>
+месяц<br>	month<br>
+сегодня 	today 
+Вт	W
+<br>месяц 	<br>month 
+сегодня	today
+чт 	rd 
+ · зп 	 · wr 
+свободно	free
+Диск	Disk
+5 ч	5 h
+неделя	week
+5 часов	5 hours
+Бюджет	Budget
+млн	M
+тыс	K
+ждёт ответа	waiting for you
+работает	working
+до 	till 
+контекст 	context 
+токенов<br>сегодня	tokens<br>today
+контекст<br>	context<br>
+ м	 m
+мс	ms
+ПК	PC
+Перерыв	Break
+Длинный перерыв	Long break
+Фокус 	Focus 
+Фокус окончен: 	Focus finished: 
+Перерыв окончен: пора за дело	Break is over: back to work
+Щелчок: старт и пауза · правый щелчок: сброс	Click: start and pause · right click: reset
+<div class="fz-ft"><span class="fz-dots"></span><button class="fz-rs" data-nodrag title="Сбросить" aria-label="Сбросить">	<div class="fz-ft"><span class="fz-dots"></span><button class="fz-rs" data-nodrag title="Reset" aria-label="Reset">
+пауза	paused
+фокус 	focus 
+перерыв	break
+Назад	Previous
+Пуск или пауза	Play or pause
+Вперёд	Next
+Щелчок: другой источник	Click: another source
+стоп	stop
+Щелчок: пуск и пауза	Click: play and pause
+Загружаю погоду…	Loading weather…
+загрузка…	loading…
+Выбери город в настройках	Pick a city in settings
+выбери город	pick a city
+Пока считать нечего	Nothing to count yet
+пусто	empty
+Ничего не играет	Nothing is playing
+не играет	not playing
+Нет данных Claude Code	No Claude Code data
+нет данных	no data
+Нет ответа	No response
+нет ответа	no response
+Нет данных	No data
+<button class="ed" data-nodrag data-e="x" title="Скрыть">	<button class="ed" data-nodrag data-e="x" title="Hide">
+<div class="empty">Пусто. Правая кнопка мыши: «Изменить плитки»</div>	<div class="empty">Empty. Right click: “Edit tiles”</div>
+<1 мин	<1 min
+<1 м	<1 m
+За день	For the day
+<div class="mprof"><span>Профиль</span>	<div class="mprof"><span>Profile</span>
+Изменить плитки	Edit tiles
+Настройки	Settings
+Поверх всех окон	Always on top
+Игровой режим	Game mode
+Итог последней игры	Last game summary
+Датчик температуры CPU…	CPU temperature sensor…
+Установить на ПК…	Install on this PC…
+Показать	Show
+Скрыть в трей	Hide to tray
+Выход	Exit
+Обновить до 	Update to 
+Вышла версия 	Version 
+: нажмите, чтобы обновить	 is out: click to update
+Температура	Temperature
+Загрузка	Load
+Занято	Used
+Мощность	Power
+10 мин	10 min
+Час	Hour
+ <small>макс <span class="num 	 <small>max <span class="num 
+Трафик	Traffic
+Сегодня	Today
+За месяц	This month
+Потери пакетов	Packet loss
+Чтение	Read
+Запись	Write
+свободно 	free 
+<small>ощущается 	<small>feels like 
+сег	now
+Год	Year
+Включён	Powered on
+Работает	Uptime
+сброс 	resets 
+в 	at 
+Лимиты	Limits
+Токены за 7 дней	Tokens in 7 days
+Память занята	Memory used
+Диск заполнен	Disk full
+Вид	Look
+Плитки	Tiles
+Тревоги	Alerts
+Игра	Game
+Система	System
+<div class="two"><label class="ol">Секундная стрелка	<div class="two"><label class="ol">Second hand
+Секундная стрелка	Second hand
+<label class="ol">Дата	<label class="ol">Date
+Дата на циферблате	Date on the dial
+<div class="two"><label class="ol">24 часа	<div class="two"><label class="ol">24 hours
+24-часовой формат	24-hour format
+<label class="ol">Секунды	<label class="ol">Seconds
+Секунды	Seconds
+" placeholder="Название города" aria-label="Город"><div class="hint" data-hint></div>	" placeholder="City name" aria-label="City"><div class="hint" data-hint></div>
+<label class="ol">Анимация погоды	<label class="ol">Weather animation
+Анимация погоды	Weather animation
+</label><div class="hint">Дождь, снег, облака и солнце на фоне плитки</div>	</label><div class="hint">Rain, snow, clouds and sun behind the tile</div>
+<label class="ol">Прогноз на неделю	<label class="ol">Week forecast
+Прогноз на неделю	Week forecast
+</label><div class="hint">Виден, когда плитка во всю ширину</div>	</label><div class="hint">Shown when the tile is full width</div>
+<div class="ol">Тариф, ₽ за кВт·ч<input class="txt num-in" type="number" min="0" max="1000" step="0.01" data-tariff value="	<div class="ol">Price per kWh<input class="txt num-in" type="number" min="0" max="1000" step="0.01" data-tariff value="
+" placeholder="0" aria-label="Тариф, рублей за киловатт-час"></div>	" placeholder="0" aria-label="Price per kilowatt-hour"></div>
+<div class="hint">Считаются только процессор и видеокарта: весь ПК от розетки берёт больше. Пусто — без стоимости.</div>	<div class="hint">Only CPU and GPU are counted: the whole PC draws more from the wall. Empty — no cost shown.</div>
+<div class="ol">Строк в списке<span style="width:110px">	<div class="ol">Rows in list<span style="width:110px">
+<div class="ol">Высота<span style="width:150px">	<div class="ol">Height<span style="width:150px">
+Обычная	Regular
+Тонкая	Thin
+<div class="hint">То, что Windows показывает в окне громкости: браузеры и плееры. Пока плитка выключена, виджет туда не смотрит.</div>	<div class="hint">Whatever Windows shows in the volume flyout: browsers and players. While the tile is off, the widget does not look there.</div>
+" placeholder="Своё название" aria-label="Своё название: 	" placeholder="Custom name" aria-label="Custom name: 
+<div class="hint">Считается активное окно, пока плитка включена. Сайты и заголовки окон не записываются, всё остаётся на этом ПК.</div>	<div class="hint">The active window is counted while the tile is on. Sites and window titles are not recorded, everything stays on this PC.</div>
+<div class="hint">Тонкие часы всегда цифрами</div>	<div class="hint">The thin clock is always digital</div>
+Карта процессов	Process map
+Значок вентилятора	Fan icon
+<label class="ol">Столбики по потокам	<label class="ol">Per-thread bars
+Столбики по потокам	Per-thread bars
+Не вышло: 	Failed: 
+<div class="ol">Лимиты подключены	<div class="ol">Limits connected
+Отключить	Disconnect
+Перезапусти Claude и отправь сообщение в чате Code	Restart Claude and send a message in a Code chat
+Claude Code на этом ПК не найден	Claude Code not found on this PC
+Лимиты уже приходят, подключать не нужно	Limits already arrive, nothing to connect
+<div class="ol">Лимиты	<div class="ol">Limits
+Подключить	Connect
+Виджет положит маленький мод в папку .claude/skills. Настройки Claude не меняются, токены не тратятся.	The widget puts a small mod into the .claude/skills folder. Claude settings are not changed, no tokens are spent.
+Цвет темы	Theme color
+Цвет 	Color 
+" title="Свой цвет"	" title="Custom color"
+" aria-label="Свой цвет"></label></div>	" aria-label="Custom color"></label></div>
+плитки	tiles
+строки	rows
+блоки	blocks
+<p class="hint how">Перетаскивай 	<p class="hint how">Drag 
+ прямо на виджете, крестик убирает.	 right on the widget, the cross removes.
+ Длинную к краю — станет короткой.	 Drag a long one to the edge to make it short.
+Плотность стекла	Glass density
+Плотность карточек	Card density
+Акцент	Accent
+<label class="tint custom" title="Свой цвет"><input type="color" data-accc aria-label="Свой цвет"></label></div>	<label class="tint custom" title="Custom color"><input type="color" data-accc aria-label="Custom color"></label></div>
+Градиент	Gradient
+Из цвета Windows	From Windows color
+Свой	Custom
+<span class="s-ok">Вышла версия 	<span class="s-ok">New version 
+RockyRoketto · лицензия MIT	RockyRoketto · MIT license
+Обновить	Update
+Проверить	Check
+Проверять обновления	Check for updates
+Только сообщает о новой версии	Only tells you about a new version
+Тема	Theme
+Оформление	Appearance
+Тон	Tone
+Режим	Layout
+" title="Цвет и параметры">	" title="Color and options">
+<button class="lnk" data-sys="tiles">Как в начале</button>	<button class="lnk" data-sys="tiles">Reset to default</button>
+Пороги	Thresholds
+Черта — значение сейчас. Плитка краснеет, если значение выше порога 3 секунды подряд.	The mark is the current value. A tile turns red if the value stays above the threshold for 3 seconds.
+Уведомления	Notifications
+Уведомления Windows	Windows notifications
+Когда включается тревога и кончается отрезок фокуса	When an alert fires or a focus interval ends
+Окно	Window
+Выключено: лежит на рабочем столе	Off: sits on the desktop
+Антивыгорание	Burn-in protection
+Сдвиг на пару пикселей, в простое темнее	Shifts by a couple of pixels, dims when idle
+Положение	Position
+Если виджет потерялся за краем	If the widget got lost off screen
+Вернуть в угол	Move to corner
+Запуск	Startup
+Запускать с Windows	Start with Windows
+Без запроса прав при входе	No admin prompt at sign-in
+Установка	Installation
+Установлен на этот ПК	Installed on this PC
+Удалить…	Uninstall…
+Запущен без установки	Running without installing
+Установить…	Install…
+Датчики	Sensors
+<span class="s-ok">Драйвер PawnIO установлен</span>	<span class="s-ok">PawnIO driver installed</span>
+Нужен драйвер PawnIO	PawnIO driver needed
+Поставить…	Install…
+Виджет перезапустится	The widget will restart
+Авто	Auto
+О программе	About
+Сброс	Reset
+Все настройки	All settings
+Плитки, тема и пороги станут как в начале	Tiles, theme and thresholds return to default
+Тема, плитки, пороги, город	Theme, tiles, thresholds, city
+Точно сбросить?	Really reset?
+Сбросить	Reset
+<div class="set"><div class="sh"><span>Настройки</span><button class="x" data-nodrag data-done title="Закрыть" aria-label="Закрыть">	<div class="set"><div class="sh"><span>Settings</span><button class="x" data-nodrag data-done title="Close" aria-label="Close">
+Профиль 	Profile 
+" aria-label="Название профиля">	" aria-label="Profile name">
+Готово	Done
+Сохранить	Save
+" title="Применить">	" title="Apply">
+" title="Переименовать" aria-label="Переименовать">	" title="Rename" aria-label="Rename">
+" title="Сохранить в файл" aria-label="Сохранить в файл">	" title="Save to file" aria-label="Save to file">
+" title="Удалить" aria-label="Удалить">	" title="Delete" aria-label="Delete">
+Удалить?	Delete?
+Профили	Profiles
+<p class="hint">Профиль запоминает тему, цвета, режим и плитки. Пороги, город и тариф не меняются.</p>	<p class="hint">A profile remembers the theme, colors, layout and tiles. Thresholds, city and price stay as they are.</p>
+>Сохранить текущий как…</button>	>Save current as…</button>
+ title="Загрузить из файла">	 title="Load from file">
+Из файла…</button></div>	From file…</button></div>
+<div class="hint">Больше шести не помещается: удалите ненужный</div>	<div class="hint">No room for more than six: delete one you don’t need</div>
+Сохранён «	Saved “
+Удалён «	Deleted “
+Уже шесть профилей: удалите ненужный	Six profiles already: delete one you don’t need
+Загружен «	Loaded “
+». Щёлкните, чтобы применить	”. Click to apply
+Фокус, мин	Focus, min
+Перерыв, мин	Break, min
+Длинный, мин	Long, min
+Циклов	Cycles
+<label class="ol">Следующий отрезок сам<span class="sw"><input type="checkbox" data-fz="auto" aria-label="Следующий отрезок запускается сам"	<label class="ol">Auto-start next<span class="sw"><input type="checkbox" data-fz="auto" aria-label="Next interval starts automatically"
+<div class="hint">Щелчок по плитке: старт и пауза, правый щелчок: сброс. Уведомление в конце отрезка — если включены уведомления Windows на вкладке «Тревоги».</div>	<div class="hint">Click the tile: start and pause, right click: reset. A notification at the end of an interval needs Windows notifications enabled on the “Alerts” tab.</div>
+Проверяю…	Checking…
+Введите название города, например «Москва»	Type a city name, e.g. “London”
+Город сохранён. Включите плитку «Погода»	City saved. Turn on the “Weather” tile
+Найден: 	Found: 
+, сейчас 	, now 
+Город не найден, попробуйте другое написание	City not found, try another spelling
+Нет связи с сервисом погоды, повторю позже	Weather service unreachable, will retry later
+Ищу город…	Searching…
+Время кадра	Frame time
+Видеопамять	Video memory
+Слева вверху	Top left
+Справа вверху	Top right
+Слева внизу	Bottom left
+Справа внизу	Bottom right
+Остаётся	Stays
+Прячется	Hides
+Показывать	Show
+Не нужен	Not needed
+Панель поверх игры	In-game overlay
+Игра в окне или в окне без рамки. Полноэкранный эксклюзивный режим перекрыть нельзя	Works with windowed and borderless games. Exclusive fullscreen cannot be covered
+<span class="sw"><input type="checkbox" data-gon aria-label="Игровой режим"	<span class="sw"><input type="checkbox" data-gon aria-label="Game mode"
+Горячая клавиша	Hotkey
+Щёлкни поле и нажми сочетание, Backspace — без клавиши	Click the field and press a combination, Backspace — no hotkey
+" placeholder="Нет" aria-label="Горячая клавиша игрового режима">	" placeholder="None" aria-label="Game mode hotkey">
+Вид панели	Overlay style
+Угол экрана	Screen corner
+<div class="lab">Строки</div><div class="gchips">	<div class="lab">Rows</div><div class="gchips">
+Пока идёт игра	While a game runs
+Главный виджет	Main widget
+Итог после игры	After-game summary
+Карточка с FPS и графиком, когда игру закрыли	A card with FPS and a chart after you close a game
+Закрыть	Close
+Сохранить картинку	Save image
+средний FPS	average FPS
+пик GPU	GPU peak
+пик CPU	CPU peak
+, CPU и GPU	, CPU and GPU
+Время кадра, мс	Frame time, ms
+фриз	stutter
+фриза	stutters
+фризов	stutters
+ дольше 50 мс	 over 50 ms
+без фризов дольше 50 мс	no stutters over 50 ms
+Сколько времени на каком FPS	Time spent at each FPS
+меньше 60	under 60
+от 120	120+
+Кадр	Frame
+Поз. 	Item 
+Сохраняет лимиты в файл для виджета PC Widget (только числа)	Saves limits to a file for the PC Widget (numbers only)
+папка занята чужим модом	the folder is taken by another mod
+Claude Code не найден	Claude Code not found
+Установить PC Widget 	Install PC Widget 
+Что произойдёт:\n	What will happen:\n
+•  программа скопируется в 	•  the app is copied to 
+•  в меню «Пуск» появится ярлык PC Widget\n	•  a PC Widget shortcut appears in the Start menu\n
+•  виджет запустится и будет включаться вместе с Windows (это можно выключить в настройках)\n\n	•  the widget starts now and with Windows (you can turn this off in settings)\n\n
+Если Windows спросит разрешение на изменения, ответьте «Да».	If Windows asks to allow changes, answer “Yes”.
+Установить	Install
+ уже установлен	 is already installed
+Установить его заново? Настройки сохранятся.	Install it again? Your settings are kept.
+Переустановить	Reinstall
+ с 	 from 
+Обновить PC Widget	Update PC Widget
+Работающий виджет закроется и запустится уже новым. Настройки сохранятся.	The running widget will close and start again as the new one. Your settings are kept.
+Виджет уже на рабочем столе. Если его закрывают окна, сверните их (Win+D).\n	The widget is on your desktop. If windows cover it, minimize them (Win+D).\n
+Настройки: щелчок правой кнопкой по виджету или по его значку возле часов.	Settings: right click the widget or its icon near the clock.
+ установлен	 installed
+\n\nСкачанный файл больше не нужен, его можно удалить.	\n\nYou can delete the downloaded file, it is no longer needed.
+PC Widget обновлён до 	PC Widget updated to 
+Скачано %.1f МБ	Downloaded %.1f MB
+Скачано %.1f из %.1f МБ	Downloaded %.1f of %.1f MB
+Удалить PC Widget?	Uninstall PC Widget?
+Настройки и накопленный трафик останутся в профиле.	Settings and traffic history stay in your profile.
+Удалить	Uninstall
+Установлено, но запустить не удалось: 	Installed, but could not start: 
+Для установки нужны права администратора.	Administrator rights are required to install.
+Подготовка…	Preparing…
+Закрываю работающий виджет…	Closing the running widget…
+Копирую файлы в 	Copying files to 
+не удалось создать %s: %w	could not create %s: %w
+не удалось скопировать файл: %w	could not copy the file: %w
+Добавляю в меню «Пуск» и список программ…	Adding to the Start menu and app list…
+ярлык в меню «Пуск»: %v	Start menu shortcut: %v
+Установить не получилось: 	Installation failed: 
+Ставлю драйвер PawnIO	Installing the PawnIO driver
+Скачивание и установка через winget, это может занять пару минут…	Downloading and installing via winget, this may take a couple of minutes…
+Драйвер PawnIO поставить не удалось (нужен winget и интернет). 	Could not install the PawnIO driver (winget and internet are required). 
+Позже это можно сделать из меню виджета.	You can do it later from the widget menu.
+Устанавливаю PC Widget 	Installing PC Widget 
+Обновляю PC Widget до 	Updating PC Widget to 
+Для удаления нужны права администратора.	Administrator rights are required to uninstall.
+PC Widget удалён	PC Widget uninstalled
+Настройки остались в профиле.	Settings stay in your profile.
+Ошибка сборки интерфейса: 	Interface build error: 
+Не удалось создать окно. Нужен WebView2 Runtime (на Windows 11 он есть всегда):\nhttps://developer.microsoft.com/microsoft-edge/webview2/	Could not create the window. WebView2 Runtime is required (Windows 11 always has it):\nhttps://developer.microsoft.com/microsoft-edge/webview2/
+Яндекс Браузер	Yandex Browser
+Медиаплеер	Media Player
+Кино и ТВ	Movies & TV
+Яндекс Музыка	Yandex Music
+Сочетание 	The combination 
+ уже занято другой программой	 is already used by another app
+файл слишком большой	the file is too large
+это не файл профиля	this is not a profile file
+в файле нет оформления	the file has no appearance data
+Профиль PC Widget (*.json)\x00*.json	PC Widget profile (*.json)\x00*.json
+\x00Все файлы\x00*.*\x00	\x00All files\x00*.*\x00
+Сохранить профиль	Save profile
+Файл не записан	File was not written
+Сохранён в 	Saved to 
+Загрузить профиль	Load profile
+не картинка	not an image
+PC Widget: итог игры	PC Widget: game summary
+Картинка PNG (*.png)\x00*.png	PNG image (*.png)\x00*.png
+Сохранено	Saved
+Поставить драйвер для датчиков процессора?	Install a driver for the CPU sensors?
+Для температуры и мощности процессора нужен драйвер PawnIO (подписанный драйвер режима ядра, 	CPU temperature and power need the PawnIO driver (a signed kernel-mode driver, 
+open source). Он ставится через winget и работает в системе постоянно; убрать его можно в «Приложениях и возможностях».	open source). It is installed via winget and runs permanently; you can remove it in “Apps & features”.
+Поставить	Install
+PC Widget: настройки	PC Widget: settings
+Скрыть	Hide
+Настройки…	Settings…
+Поставить драйвер для температуры CPU…	Install the CPU temperature driver…
+Запускать при старте Windows	Run at Windows startup
+Удалить PC Widget…	Uninstall PC Widget…
+Установить (автозапуск)…	Install (with autostart)…
+непонятный номер версии	unrecognized version number
+у файла нет контрольной суммы	the file has no checksum
+чужой адрес файла	unexpected file address
+в выпуске нет 	the release has no 
+Не удалось проверить	Could not check
+Это последняя версия	You have the latest version
+Обновление…	Updating…
+Сейчас стоит 	Current version is 
+. Виджет скачает новую версию с GitHub и перезапустится. Настройки сохранятся.	. The widget will download the new version from GitHub and restart. Your settings are kept.
+. Обновить?	. Update?
+Скачиваю PC Widget 	Downloading PC Widget 
+Соединяюсь с GitHub…	Connecting to GitHub…
+Не удалось обновить	Could not update
+\n\nНовую версию можно скачать вручную: 	\n\nYou can download the new version manually: 
+контрольная сумма не совпала	checksum mismatch
+ясно	clear
+переменная облачность	partly cloudy
+пасмурно	overcast
+туман	fog
+морось	drizzle
+дождь	rain
+снег	snow
+гроза	thunderstorm
+город не найден	city not found
+нет данных о погоде	no weather data
+Профиль PC Widget (*.json)	PC Widget profile (*.json)
+Все файлы	All files
+Картинка PNG (*.png)	PNG image (*.png)

@@ -61,7 +61,7 @@ type openFileName struct {
 
 // fileDialog показывает диалог «Сохранить» или «Открыть». Пустая строка — передумали.
 func fileDialog(save bool, title, name string) string {
-	return fileDialogOf(set.hwnd, save, title, name, "Профиль PC Widget (*.json)\x00*.json", "json")
+	return fileDialogOf(set.hwnd, save, title, name, tr("Профиль PC Widget (*.json)")+"\x00"+"*.json", "json")
 }
 
 // fileDialogOf — то же для любого окна и типа файла; kind — «подпись@маска» через NUL.
@@ -69,7 +69,7 @@ func fileDialogOf(owner uintptr, save bool, title, name, kind, ext string) strin
 	buf := make([]uint16, maxPathW)
 	copy(buf[:maxPathW-1], windows.StringToUTF16(name))
 	// пары «подпись, маска» через NUL, в конце двойной NUL (StringToUTF16 NUL внутри не пропускает)
-	filter := append(utf16x.Encode([]rune(kind+"\x00Все файлы\x00*.*\x00")), 0)
+	filter := append(utf16x.Encode([]rune(kind+""+"\x00"+tr("Все файлы")+"\x00"+"*.*"+"\x00"+"")), 0)
 	o := openFileName{
 		owner:   owner,
 		filter:  &filter[0],
@@ -103,31 +103,31 @@ func onProfile(m string) {
 	if raw, ok := strings.CutPrefix(m, "export:"); ok {
 		b, name, err := profileFile([]byte(raw))
 		if err != nil {
-			profileReply(map[string]any{"msg": "Не вышло: " + err.Error(), "bad": true})
+			profileReply(map[string]any{"msg": tr("Не вышло: ") + tr(err.Error()), "bad": true})
 			return
 		}
-		path := fileDialog(true, "Сохранить профиль", profileFileName(name))
+		path := fileDialog(true, tr("Сохранить профиль"), profileFileName(name))
 		if path == "" {
 			return
 		}
 		if err := os.WriteFile(path, b, 0o644); err != nil {
 			logf("profile export: %v", err)
-			profileReply(map[string]any{"msg": "Файл не записан", "bad": true})
+			profileReply(map[string]any{"msg": tr("Файл не записан"), "bad": true})
 			return
 		}
-		profileReply(map[string]any{"msg": "Сохранён в " + filepath.Base(path)})
+		profileReply(map[string]any{"msg": tr("Сохранён в ") + filepath.Base(path)})
 		return
 	}
 	if m != "import" {
 		return
 	}
-	path := fileDialog(false, "Загрузить профиль", "")
+	path := fileDialog(false, tr("Загрузить профиль"), "")
 	if path == "" {
 		return
 	}
 	p, err := readProfileFile(path)
 	if err != nil {
-		profileReply(map[string]any{"msg": "Не вышло: " + err.Error(), "bad": true})
+		profileReply(map[string]any{"msg": tr("Не вышло: ") + tr(err.Error()), "bad": true})
 		return
 	}
 	profileReply(map[string]any{"imp": p})

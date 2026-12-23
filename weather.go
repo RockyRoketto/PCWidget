@@ -43,21 +43,21 @@ const (
 func wmoInfo(code int) (desc, icon string) {
 	switch {
 	case code == 0:
-		return "ясно", "sun"
+		return tr("ясно"), "sun"
 	case code == 1 || code == 2:
-		return "переменная облачность", "cloud"
+		return tr("переменная облачность"), "cloud"
 	case code == 3:
-		return "пасмурно", "cloud"
+		return tr("пасмурно"), "cloud"
 	case code == 45 || code == 48:
-		return "туман", "fog"
+		return tr("туман"), "fog"
 	case code >= 51 && code <= 57:
-		return "морось", "rain"
+		return tr("морось"), "rain"
 	case code >= 61 && code <= 67, code >= 80 && code <= 82:
-		return "дождь", "rain"
+		return tr("дождь"), "rain"
 	case code >= 71 && code <= 77, code == 85 || code == 86:
-		return "снег", "snow"
+		return tr("снег"), "snow"
 	case code >= 95:
-		return "гроза", "storm"
+		return tr("гроза"), "storm"
 	}
 	return "", "cloud"
 }
@@ -116,7 +116,7 @@ func parseForecast(city string, b []byte) (*WeatherStat, error) {
 		return nil, err
 	}
 	if r.Current == nil {
-		return nil, errors.New("нет данных о погоде")
+		return nil, errors.New(tr("нет данных о погоде"))
 	}
 	d, ic := wmoInfo(r.Current.Code)
 	st := &WeatherStat{City: city, Temp: r.Current.Temp, Feels: r.Current.Feels, Desc: d, Icon: ic, Power: wmoPower(r.Current.Code)}
@@ -135,6 +135,7 @@ func parseForecast(city string, b []byte) (*WeatherStat, error) {
 
 type weatherCache struct {
 	Query string       `json:"query"`
+	Lang  string       `json:"lang,omitempty"` // язык описания и названия
 	At    time.Time    `json:"at"`
 	Stat  *WeatherStat `json:"stat"`
 }
@@ -156,7 +157,9 @@ func startWeather() *weatherSvc {
 	if b, err := os.ReadFile(weatherCachePath()); err == nil {
 		var c weatherCache
 		if json.Unmarshal(b, &c) == nil && c.Stat != nil {
-			w.cur, w.curQuery, w.at = c.Stat, c.Query, c.At
+			if c.Lang == weatherLang() || (c.Lang == "" && !langEN) {
+				w.cur, w.curQuery, w.at = c.Stat, c.Query, c.At
+			}
 		}
 	}
 	go w.loop()
@@ -237,7 +240,7 @@ func (w *weatherSvc) loop() {
 			w.errKind = ""
 			w.cur, w.curQuery, w.at = st, q, time.Now()
 			w.next = time.Time{}
-			saveWeatherCache(weatherCache{Query: q, At: w.at, Stat: st})
+			saveWeatherCache(weatherCache{Lang: weatherLang(), Query: q, At: w.at, Stat: st})
 		}
 		w.mu.Unlock()
 	}
@@ -258,7 +261,7 @@ func httpGet(u string) ([]byte, error) {
 }
 
 func fetchWeather(city string) (*WeatherStat, error) {
-	g, err := httpGet("https://geocoding-api.open-meteo.com/v1/search?count=1&language=ru&format=json&name=" + url.QueryEscape(city))
+	g, err := httpGet("https://geocoding-api.open-meteo.com/v1/search?count=1&language=" + weatherLang() + "&format=json&name=" + url.QueryEscape(city))
 	if err != nil {
 		return nil, err
 	}

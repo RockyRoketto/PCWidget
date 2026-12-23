@@ -24,8 +24,8 @@ function kcPeriod(c) {
   if (c.view === 'week') return { u: 7, frac: (s.wi + s.df) / 7, left: 6 - s.wi, labs: WDAYS };
   return { u: s.nd, frac: (s.D - 1 + s.df) / s.nd, left: s.nd - s.D, labs: ['1', String(Math.round(s.nd / 2)), String(s.nd)] };
 }
-function kcPlural(n, a, b, m) { var x = n % 10, h = n % 100; return x === 1 && h !== 11 ? a : x >= 2 && x <= 4 && (h < 10 || h >= 20) ? b : m; }
-function kcLeft(n) { return n ? 'осталось ' + n + ' ' + kcPlural(n, 'день', 'дня', 'дней') : 'последний день'; }
+function kcPlural(n, a, b, m) { if (EN) return n === 1 ? a : m; var x = n % 10, h = n % 100; return x === 1 && h !== 11 ? a : x >= 2 && x <= 4 && (h < 10 || h >= 20) ? b : m; }
+function kcLeft(n) { if (EN) return n ? n + (n === 1 ? ' day left' : ' days left') : 'last day'; return n ? 'осталось ' + n + ' ' + kcPlural(n, 'день', 'дня', 'дней') : 'последний день'; }
 function kcPct(c) { return Math.round(kcPeriod(c).frac * 100); }
 
 // ---- кирпичики ----

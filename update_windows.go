@@ -94,7 +94,7 @@ func (u *updateService) run() {
 // check спрашивает GitHub; false — спросить не удалось.
 // manual: нажата кнопка, тогда сообщаем и «новых нет», и ошибку.
 func (u *updateService) check(manual bool) bool {
-	if manual && !u.begin("Проверяю…") {
+	if manual && !u.begin(tr("Проверяю…")) {
 		return true
 	}
 	b, err := httpGet(latestAPI)
@@ -107,12 +107,12 @@ func (u *updateService) check(manual bool) bool {
 	switch {
 	case err != nil:
 		logf("обновления: %v", err)
-		note = "Не удалось проверить"
+		note = tr("Не удалось проверить")
 	case newerVersion(r.Version, appVersion):
 		u.found = r
 	default:
 		u.found = release{}
-		note = "Это последняя версия"
+		note = tr("Это последняя версия")
 	}
 	if manual {
 		u.busy, u.note = false, note
@@ -149,19 +149,19 @@ func offerUpdate() {
 		openProjectPage(repoURL + "/releases/latest")
 		return
 	}
-	if updater.begin("Обновление…") {
+	if updater.begin(tr("Обновление…")) {
 		go runUpdate(r)
 	}
 }
 
 func runUpdate(r release) {
-	text := "Сейчас стоит " + appVersion + ". Виджет скачает новую версию с GitHub и перезапустится. Настройки сохранятся."
-	if !askDialog("Вышла версия "+r.Version+". Обновить?", text, "Обновить") {
+	text := tr("Сейчас стоит ") + appVersion + tr(". Виджет скачает новую версию с GitHub и перезапустится. Настройки сохранятся.")
+	if !askDialog(tr("Вышла версия ")+r.Version+tr(". Обновить?"), text, tr("Обновить")) {
 		endUpdate("")
 		return
 	}
 	var path string
-	err := progressDialog("Скачиваю PC Widget "+r.Version, "Соединяюсь с GitHub…", true,
+	err := progressDialog(tr("Скачиваю PC Widget ")+r.Version, tr("Соединяюсь с GitHub…"), true,
 		func(ctx context.Context, p *progress) (err error) {
 			path, err = download(ctx, r, func(done, total int64) {
 				p.say(downloadText(done, total))
@@ -181,8 +181,8 @@ func runUpdate(r release) {
 		err = <-started
 	}
 	if err != nil {
-		endUpdate("Не удалось обновить")
-		infoDialog("Не удалось обновить", err.Error()+"\n\nНовую версию можно скачать вручную: "+repoURL+"/releases/latest")
+		endUpdate(tr("Не удалось обновить"))
+		infoDialog(tr("Не удалось обновить"), tr(err.Error())+tr("\n\nНовую версию можно скачать вручную: ")+repoURL+"/releases/latest")
 	}
 }
 
@@ -239,7 +239,7 @@ func download(ctx context.Context, r release, step func(done, total int64)) (str
 		err = cerr
 	}
 	if err == nil && hex.EncodeToString(h.Sum(nil)) != r.SHA256 {
-		err = errors.New("контрольная сумма не совпала")
+		err = errors.New(tr("контрольная сумма не совпала"))
 	}
 	if err != nil {
 		_ = os.Remove(path)

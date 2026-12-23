@@ -206,6 +206,8 @@ var SET_BODY = {
         SYS.installed ? setRow('Запускать с Windows', 'Без запроса прав при входе', toggle('autostart', SYS.autostart, 'Запускать с Windows')) : '',
         SYS.installed ? setRow('Установка', 'Установлен на этот ПК', ghost('uninstall', 'Удалить…')) : setRow('Установка', 'Запущен без установки', ghost('install', 'Установить…'))]) +
       (SYS.sensors ? grp('Датчики', [setRow('Температура CPU', SYS.driver ? '<span class="s-ok">Драйвер PawnIO установлен</span>' : 'Нужен драйвер PawnIO', SYS.driver ? '' : ghost('driver', 'Поставить…'))]) : '') +
+      grp('Язык / Language', [setRow('Язык / Language', 'Виджет перезапустится', '<div class="seg">' + [['auto', 'Авто'], ['ru', 'Русский'], ['en', 'English']].map(function (o) {
+        return '<button data-sys="lang:' + o[0] + '" class="' + ((SYS.lang || 'auto') === o[0] ? 'on' : '') + '">' + o[1] + '</button>'; }).join('') + '</div>')]) +
       grp('О программе', aboutRows()) +
       grp('Сброс', [setRow('Все настройки', setState.sure ? 'Плитки, тема и пороги станут как в начале' : 'Тема, плитки, пороги, город', ghost('reset', setState.sure ? 'Точно сбросить?' : 'Сбросить'))]);
   }

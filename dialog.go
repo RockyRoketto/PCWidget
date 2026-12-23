@@ -63,41 +63,41 @@ func packButtons(list []dlgButton) []byte {
 func installQuestion(present bool, old, ver, dir string) (head, text, ok string) {
 	switch {
 	case !present:
-		return "Установить PC Widget " + ver + "?",
-			"Что произойдёт:\n" +
-				"•  программа скопируется в " + dir + "\n" +
-				"•  в меню «Пуск» появится ярлык PC Widget\n" +
-				"•  виджет запустится и будет включаться вместе с Windows (это можно выключить в настройках)\n\n" +
-				"Если Windows спросит разрешение на изменения, ответьте «Да».",
-			"Установить"
+		return tr("Установить PC Widget ") + ver + "?",
+			tr("Что произойдёт:\n") +
+				tr("•  программа скопируется в ") + dir + "\n" +
+				tr("•  в меню «Пуск» появится ярлык PC Widget\n") +
+				tr("•  виджет запустится и будет включаться вместе с Windows (это можно выключить в настройках)\n\n") +
+				tr("Если Windows спросит разрешение на изменения, ответьте «Да»."),
+			tr("Установить")
 	case old == ver:
-		return "PC Widget " + ver + " уже установлен",
-			"Установить его заново? Настройки сохранятся.", "Переустановить"
+		return "PC Widget " + ver + tr(" уже установлен"),
+			tr("Установить его заново? Настройки сохранятся."), tr("Переустановить")
 	default:
 		from := ""
 		if old != "" {
-			from = " с " + old
+			from = tr(" с ") + old
 		}
-		return "Обновить PC Widget" + from + " до " + ver + "?",
-			"Работающий виджет закроется и запустится уже новым. Настройки сохранятся.", "Обновить"
+		return tr("Обновить PC Widget") + from + tr(" до ") + ver + "?",
+			tr("Работающий виджет закроется и запустится уже новым. Настройки сохранятся."), tr("Обновить")
 	}
 }
 
 // installDone — итог установки.
 func installDone(fresh bool, ver string) (head, text string) {
-	where := "Виджет уже на рабочем столе. Если его закрывают окна, сверните их (Win+D).\n" +
-		"Настройки: щелчок правой кнопкой по виджету или по его значку возле часов."
+	where := tr("Виджет уже на рабочем столе. Если его закрывают окна, сверните их (Win+D).\n") +
+		tr("Настройки: щелчок правой кнопкой по виджету или по его значку возле часов.")
 	if fresh {
-		return "PC Widget " + ver + " установлен", where + "\n\nСкачанный файл больше не нужен, его можно удалить."
+		return "PC Widget " + ver + tr(" установлен"), where + tr("\n\nСкачанный файл больше не нужен, его можно удалить.")
 	}
-	return "PC Widget обновлён до " + ver, where
+	return tr("PC Widget обновлён до ") + ver, where
 }
 
 // downloadText — строка под полосой загрузки; total <= 0 — размер неизвестен.
 func downloadText(done, total int64) string {
 	mb := func(n int64) float64 { return float64(n) / (1 << 20) }
 	if total <= 0 {
-		return fmt.Sprintf("Скачано %.1f МБ", mb(done))
+		return fmt.Sprintf(tr("Скачано %.1f МБ"), mb(done))
 	}
-	return fmt.Sprintf("Скачано %.1f из %.1f МБ", mb(done), mb(total))
+	return fmt.Sprintf(tr("Скачано %.1f из %.1f МБ"), mb(done), mb(total))
 }

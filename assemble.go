@@ -33,7 +33,7 @@ func buildPage() (string, error) {
 	// JS вставляем последним, чтобы метки внутри него не обрабатывались.
 	page = strings.Replace(page, "/*{{CSS}}*/", css, 1)
 	page = strings.Replace(page, "/*{{JS}}*/", js, 1)
-	return page, nil
+	return localizePage(page), nil
 }
 
 // buildPopupPage собирает страницу окна меню: те же стили, что у виджета.
@@ -46,7 +46,7 @@ func buildPopupPage() (string, error) {
 	if err != nil {
 		return "", err
 	}
-	return strings.Replace(string(idx), "/*{{CSS}}*/", css, 1), nil
+	return localizePage(strings.Replace(string(idx), "/*{{CSS}}*/", css, 1)), nil
 }
 
 // buildSettingsPage собирает страницу окна настроек: общие скрипты виджета и свои из assets/settings/.
@@ -68,7 +68,7 @@ func buildSettingsPage() (string, error) {
 		js += part
 	}
 	page := strings.Replace(string(idx), "/*{{CSS}}*/", css, 1)
-	return strings.Replace(page, "/*{{JS}}*/", js, 1), nil
+	return localizePage(strings.Replace(page, "/*{{JS}}*/", js, 1)), nil
 }
 
 // buildOverlayPage собирает страницу игровой панели: стили тем, общие скрипты и свои из assets/overlay/.
@@ -94,7 +94,7 @@ func buildOverlayPage() (string, error) {
 		js += part
 	}
 	page := strings.Replace(string(idx), "/*{{CSS}}*/", css, 1)
-	return strings.Replace(page, "/*{{JS}}*/", js, 1), nil
+	return localizePage(strings.Replace(page, "/*{{JS}}*/", js, 1)), nil
 }
 
 func concatGlob(pattern string) (string, error) {

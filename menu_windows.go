@@ -39,6 +39,7 @@ func sysInfo() string {
 		"topmost": app.settings.Topmost, "visible": app.visible,
 		"claude": claudeModState(claudeDir()), "claudeErr": claudeModErr,
 		"accent": lastAccent, "version": appVersion,
+		"lang": app.settings.Lang,
 		"game": ov.on, "gameCfg": gameCfg(), "gameKeyErr": ov.keyErr,
 		"lastGame": loadLastReport() != nil,
 	})
@@ -160,6 +161,8 @@ func onMenuCmd(c string) {
 // onSys выполняет действия вкладки «Система».
 func onSys(c string) {
 	switch c {
+	case "lang:auto", "lang:ru", "lang:en":
+		setLang(strings.TrimPrefix(c, "lang:"))
 	case "install":
 		app.settings.save()
 		startInstall()

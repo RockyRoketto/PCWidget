@@ -13,6 +13,7 @@ function when(ms) {
   return new Date(ms).toLocaleString('ru-RU', { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' });
 }
 function plural(n, one, few, many) {
+  if (EN) return n === 1 ? one : many;
   var a = n % 10, b = n % 100;
   return a === 1 && b !== 11 ? one : a >= 2 && a <= 4 && (b < 12 || b > 14) ? few : many;
 }

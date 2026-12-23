@@ -50,7 +50,7 @@ func claudeModOurs(dir string) bool {
 // installClaudeMod кладёт мод. Чужую папку с тем же именем не трогает.
 func installClaudeMod(dir string) error {
 	if claudeModState(dir) == "none" {
-		return errors.New("Claude Code не найден")
+		return errors.New(tr("Claude Code не найден"))
 	}
 	root := claudeModDir(dir)
 	if list, err := os.ReadDir(root); err == nil && len(list) > 0 && !claudeModOurs(dir) {
