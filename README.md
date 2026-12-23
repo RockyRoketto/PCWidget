@@ -15,7 +15,7 @@
 
 </div>
 
-<img src="media/themes.png" width="100%" alt="Seven themes: Sheet, Gauge, Fill, LCD, Oscilloscope, Blueprint, Pixels">
+<img src="media/en/themes.png" width="100%" alt="Seven themes: Sheet, Gauge, Fill, LCD, Oscilloscope, Blueprint, Pixels">
 
 CPU and GPU load and temperatures, memory, network, disks and processes, always on your desktop. It is a single exe that lives in the tray, and everything is configured from the widget itself. The interface is currently in Russian only; screenshots show sample data.
 
@@ -55,7 +55,7 @@ Seven themes, each in light, dark and "follow Windows".
 - The widget snaps to screen edges, screen center lines and window edges.
 - Up to six appearance profiles, transferable as a file.
 
-<img src="media/modes.png" width="100%" alt="Modes: Wide, Column, Square, Strip">
+<img src="media/en/modes.png" width="100%" alt="Modes: Wide, Column, Square, Strip">
 
 The widget sits on the desktop and survives Win+D, can be always on top, scales, and protects against screen burn-in.
 
@@ -65,14 +65,14 @@ The widget sits on the desktop and survives Win+D, can be always on top, scales,
 - Weather: now and for the week, with an animated background (can be turned off).
 - Optional: per-thread CPU bars, a memory map by process and a GPU fan icon (in the settings of that tile).
 
-<img src="media/features.png" width="100%" alt="Clock, calendar, weather, CPU threads and memory map">
+<img src="media/en/features.png" width="100%" alt="Clock, calendar, weather, CPU threads and memory map">
 
 ### Games
 
 - **Game mode:** FPS, 1% low and frame time over a windowed or borderless game (Ctrl+Shift+F). Nothing is injected into the game; exclusive fullscreen cannot be overlaid.
 - **Game summary:** after a game, a card with FPS, 1% low, stutters, peak temperatures and energy used; it can be saved as an image.
 
-<img src="media/game.png" width="100%" alt="Game summary card">
+<img src="media/en/game.png" width="100%" alt="Game summary card">
 
 ## Updates and removal
 

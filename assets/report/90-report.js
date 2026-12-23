@@ -4,7 +4,7 @@
 
 var W = 560, H = 342, PAD = 16, SCALE = 2;
 
-function num(v, d) { return v.toFixed(d).replace('.', ','); }
+function num(v, d) { return EN ? v.toFixed(d) : v.toFixed(d).replace('.', ','); }
 function duration(sec) {
   var m = Math.round(sec / 60), h = Math.floor(m / 60);
   return (h ? h + ' ч ' : '') + (m % 60) + ' мин';
