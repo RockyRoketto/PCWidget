@@ -17,7 +17,7 @@
 
 <img src="media/en/themes.png" width="100%" alt="Seven themes: Sheet, Gauge, Fill, LCD, Oscilloscope, Blueprint, Pixels">
 
-CPU and GPU load and temperatures, memory, network, disks and processes, always on your desktop. It is a single exe that lives in the tray, and everything is configured from the widget itself. The interface is currently in Russian only; screenshots show sample data.
+CPU and GPU load and temperatures, memory, network, disks and processes, always on your desktop. It is a single exe that lives in the tray, and everything is configured from the widget itself. The interface is in English or Russian, following the Windows language; screenshots show sample data.
 
 [Getting started](#getting-started) · [What it shows](#what-it-shows) · [Looks](#looks) · [Clock and weather](#clock-and-weather) · [Games](#games) · [Updates and removal](#updates-and-removal) · [Privacy](#network-and-privacy)
 

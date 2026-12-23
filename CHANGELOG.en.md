@@ -2,6 +2,10 @@
 
 [Русский](CHANGELOG.md)
 
+## 1.6.0
+
+- English interface. It follows the Windows language and can be switched in Settings → System → Language.
+
 ## 1.5.3
 
 - The shadow under text and icons is now weaker and softer.
