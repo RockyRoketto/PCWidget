@@ -10,7 +10,7 @@ function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&
 function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
 
 // Темы с одной раскладкой: меняется материал и индикатор (кривая и полоса, деления, заливка, сегменты).
-var THEMES = { sheet: 'Лист', gauge: 'Прибор', fill: 'Заливка', lcd: 'ЖК-табло', osc: 'Осциллограф', bp: 'Чертёж', pixel: 'Пиксели' };
+var THEMES = { sheet: 'Лист', gauge: 'Прибор', fill: 'Заливка', lcd: 'ЖК-табло', osc: 'Осциллограф', bp: 'Чертёж', pixel: 'Пиксели', liquid: 'Жидкое стекло' };
 var TONES = { auto: 'Как в Windows', dark: 'Тёмная', light: 'Светлая' };
 var MODES = { full: 'Панель', wide: 'Широкая', column: 'Колонка', strip: 'Полоска', square: 'Квадрат' };
 var GRID_MODES = { full: 1, wide: 1 };
@@ -96,7 +96,7 @@ function paintTile(el) {
 
 function defaults() {
   return {
-    ver: 3, theme: 'sheet', tone: 'auto', accent: 'win', pal: 'aurora', mode: 'full', scale: 100, glass: 62, tileColors: {}, thin: {}, cores: false, memMap: false, gpuFan: false,
+    ver: 3, theme: 'sheet', tone: 'auto', accent: 'win', pal: 'aurora', mode: 'full', scale: 100, glass: 62, tileColors: {}, thin: {}, cores: false, memMap: false, gpuFan: false, refract: true,
     rows: defaultRows(), hide: defaultHide(), mini: { column: defaultMini('column'), strip: defaultMini('strip'), square: defaultMini('square') },
     thr: { cpuTemp: 85, gpuTemp: 80, mem: 90, disk: 90, claude: 90 },
     notify: false, antiburn: false, updates: true, city: '', wxDays: true, wxAnim: true, clock24: true, clockSec: false, clockView: 'digital', clockA: 0, clockD: 0, calV: 0, clockHand: true, clockDate: true, calView: 'month', procN: 3, procTab: 'cpu', dayN: 3, dayNames: {}, tariff: 0,
@@ -127,7 +127,7 @@ function mergeCfg(saved) {
   });
   ['notify', 'antiburn', 'clockSec', 'cores', 'memMap', 'gpuFan'].forEach(function (k) { c[k] = saved[k] === true; });
   c.updates = saved.updates !== false;
-  ['wxDays', 'wxAnim', 'clock24', 'clockHand', 'clockDate'].forEach(function (k) { c[k] = saved[k] !== false; });
+  ['refract', 'wxDays', 'wxAnim', 'clock24', 'clockHand', 'clockDate'].forEach(function (k) { c[k] = saved[k] !== false; });
   if (CLOCKS[saved.clockView]) c.clockView = saved.clockView;
   ['clockA', 'clockD', 'calV'].forEach(function (k) { if ([0, 1, 2].indexOf(saved[k]) >= 0) c[k] = saved[k]; });
   if (CALS[saved.calView]) c.calView = saved.calView;

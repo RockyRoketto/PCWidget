@@ -14,6 +14,10 @@ var SKINS = {
     dark: { bg: '#151b26', tile: 'rgba(255,255,255,.06)', rim: 'rgba(255,255,255,.07)', text: '#ffffff', dim: 'rgba(255,255,255,.66)', track: 'rgba(255,255,255,.12)' },
     light: { bg: '#eaeff3', tile: 'rgba(255,255,255,.72)', rim: 'rgba(20,32,43,.08)', text: '#14202b', dim: 'rgba(20,32,43,.66)', track: 'rgba(20,32,43,.12)' }
   },
+  liquid: {
+    dark: { bg: '#1a2233', tile: 'rgba(255,255,255,.1)', rim: 'rgba(255,255,255,.2)', text: '#ffffff', dim: 'rgba(255,255,255,.74)', track: 'rgba(255,255,255,.16)' },
+    light: { bg: '#dfe7f1', tile: 'rgba(255,255,255,.66)', rim: 'rgba(255,255,255,.95)', text: '#10151f', dim: 'rgba(16,21,31,.72)', track: 'rgba(16,21,31,.12)' }
+  },
   gauge: {
     dark: { bg: '#0e2229', tile: '#16323a', text: '#f1ead9', dim: '#9fb5b6', track: '#2c4b53', ok: '#8fd6a8', warm: '#f3b04a', hot: '#ff6a4d' },
     light: { bg: '#c9cfc6', tile: '#e8ebe2', text: '#22302f', dim: '#5d6a68', track: '#c8cec3', ok: '#2c7a4b', warm: '#b86a00', hot: '#c5361b' }
@@ -56,7 +60,7 @@ function skinFor(ui, accent) {
   k.head = k.head || k.text; k.mute = k.mute || k.dim;
   k.accent = themeVars()['--accent'];
   k.font = id === 'gauge' ? GAUGE : id === 'lcd' || id === 'osc' || id === 'bp' || id === 'pixel' ? MONO : SANS;
-  k.R = id === 'gauge' || id === 'lcd' || id === 'osc' ? 4 : id === 'bp' || id === 'pixel' ? 0 : id === 'fill' ? 16 : 10;
+  k.R = id === 'gauge' || id === 'lcd' || id === 'osc' ? 4 : id === 'bp' || id === 'pixel' ? 0 : id === 'fill' || id === 'liquid' ? 16 : 10;
   if (id === 'fill') k.stops = palStops().map(function (c) { return k.mix ? mixTo(c, 255, k.mix) : c; });
   return k;
 }

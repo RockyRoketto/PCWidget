@@ -5,6 +5,10 @@
 Осциллограф	Scope
 Чертёж	Blueprint
 Пиксели	Pixels
+Жидкое стекло	Liquid Glass
+<label class="ol">Преломлять обои	<label class="ol">Refract the wallpaper
+Преломлять обои	Refract the wallpaper
+</label><div class="hint">Выключи, если обои живые</div>	</label><div class="hint">Turn off for live wallpapers</div>
 Как в Windows	Match Windows
 Тёмная	Dark
 Светлая	Light

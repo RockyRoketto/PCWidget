@@ -126,13 +126,13 @@ function densityRow(text) {
   return label(text, CFG.glass + '%') + '<input class="rng" type="range" min="20" max="95" value="' + CFG.glass + '" data-glass aria-label="' + text + '">';
 }
 function densityBlock() {
-  var t = { sheet: 'Плотность стекла', fill: 'Плотность карточек' }[CFG.theme];
-  return t ? densityRow(t) : '';
+  var t = { sheet: 'Плотность стекла', fill: 'Плотность карточек', liquid: 'Плотность стекла' }[CFG.theme];
+  return t ? densityRow(t) + (CFG.theme === 'liquid' ? '<label class="ol">Преломлять обои' + toggle('refract', CFG.refract, 'Преломлять обои') + '</label><div class="hint">Выключи, если обои живые</div>' : '') : '';
 }
 // Цвет темы: у «Листа» акцент (из Windows, готовый или свой), у «Заливки» градиент. У «Прибора» цвет свой.
 function dot(attr, v, name, bg, cls) { return '<button class="tint' + (cls || '') + '" ' + attr + '="' + v + '" title="' + name + '" aria-label="' + name + '"' + (bg ? ' style="background:' + bg + '"' : '') + '></button>'; }
 function colorBlock() {
-  if (CFG.theme === 'sheet') {
+  if (CFG.theme === 'sheet' || CFG.theme === 'liquid') {
     return label('Акцент', ' ') + '<div class="tints">' + dot('data-acc', 'win', 'Как в Windows', SYS.accent || ACCENTS[0], ' win') + '<i class="tsep"></i>' +
       ACCENTS.map(function (c) { return dot('data-acc', c, 'Цвет ' + c, c); }).join('') +
       '<label class="tint custom" title="Свой цвет"><input type="color" data-accc aria-label="Свой цвет"></label></div>';

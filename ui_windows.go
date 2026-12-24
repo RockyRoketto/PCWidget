@@ -167,6 +167,9 @@ func wndProc(hwnd, m, wp, lp uintptr) uintptr {
 			app.cr.Resize()
 		}
 		return 0
+	case wmMove:
+		sendWallPlace()
+		return 0
 	case wmDpiChanged:
 		// Новое положение берём у системы, а размер пересчитываем из CSS-размера страницы.
 		r := (*rect)(unsafe.Pointer(lp))
@@ -189,6 +192,7 @@ func wndProc(hwnd, m, wp, lp uintptr) uintptr {
 		// Набор мониторов изменился (при автозапуске второй монитор может появиться позже):
 		// возвращаем окно на сохранённое место, а не на то, куда его загнали при старте.
 		applySize()
+		checkWall()
 		return 0
 	case wmEnterSizeMove:
 		dragging = true
@@ -231,6 +235,7 @@ func wndProc(hwnd, m, wp, lp uintptr) uintptr {
 		return 0
 	case wmSettingChange, wmDwmColorChanged:
 		sendSysIfAccent() // сменили цвет акцента Windows
+		checkWall()       // или обои
 	case wmDestroy:
 		trayRemove()
 		pPostQuitMessage.Call(0)
@@ -293,6 +298,8 @@ func onPage(m string) {
 		}
 	case strings.HasPrefix(m, "day:"):
 		days.setOn(m[4:] == "1")
+	case strings.HasPrefix(m, "wall:"):
+		setWall(m[5:] == "1")
 	case strings.HasPrefix(m, "style:"):
 		if m[6:] != app.style {
 			setStyle(m[6:])

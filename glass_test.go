@@ -14,6 +14,7 @@ func TestParseStyle(t *testing.T) {
 		{"lcd:light", "lcd", true},
 		{"osc:dark", "osc", false},
 		{"bp:light", "bp", true},
+		{"liquid:light", "liquid", true},
 		{"pixel:dark", "pixel", false},
 		{"pixel:light", "pixel", true},
 		{"glass", "sheet", false}, // старая тема

@@ -72,6 +72,7 @@ const (
 	swpNoZOrder       = 0x0004
 	swpNoActivate     = 0x0010
 	wmDestroy         = 0x0002
+	wmMove            = 0x0003
 	wmSize            = 0x0005
 	wmNCLButtonDown   = 0x00A1
 	wmExitSizeMove    = 0x0232

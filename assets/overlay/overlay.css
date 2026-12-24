@@ -21,6 +21,10 @@
 .theme-sheet.tone-light #ov { --sheet: rgba(246, 249, 251, max(.86, var(--glass))); box-shadow: inset 0 0 0 1px rgba(20, 32, 43, .1); --ovshadow: rgba(255, 255, 255, .5); }
 .theme-sheet #ov { padding: 0; }
 
+/* игра не обои: преломлять нечего, стекло плотное */
+.theme-liquid.tone-dark #ov { --sheet: rgba(22, 24, 32, max(.7, var(--glass))); border-radius: 16px; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .16), inset 0 1px 0 rgba(255, 255, 255, .28); }
+.theme-liquid.tone-light #ov { --sheet: rgba(248, 250, 253, max(.8, var(--glass))); border-radius: 16px; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .8); --ovshadow: rgba(255, 255, 255, .5); }
+
 .theme-gauge #ov { border-radius: var(--R); }
 .theme-gauge #ov .in { background: var(--tile); border-radius: var(--r); }
 .theme-gauge #ov .r .n { text-transform: uppercase; letter-spacing: .05em; }

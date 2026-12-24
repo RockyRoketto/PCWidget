@@ -1,0 +1,37 @@
+/* Тема «Жидкое стекло»: отдельные стеклянные карточки, материал рисует холст #lg (34-glass.js).
+   Стекло только одним слоем: внутри карточек обычные полупрозрачные заливки. Цвет несёт лишь индикатор. */
+body.theme-liquid { --R: 0; --r: 22px; --r2: 18px; --vw: 500; --vw2: 500; --a: var(--accent); --sheet: transparent; --tile: transparent; --tile2: transparent; }
+body.theme-liquid.tone-dark {
+  --text: #fff; --dim: rgba(255, 255, 255, .74); --lab: #fff; --track: rgba(255, 255, 255, .2); --hair: rgba(255, 255, 255, .16);
+  --ctl: rgba(255, 255, 255, .12); --pop: #23262f; --edge: rgba(255, 255, 255, .14); --ok: #8ceab0; --warm: #ffcf70; --hot: #ff9488;
+}
+body.theme-liquid.tone-light {
+  --text: #10151f; --dim: rgba(16, 21, 31, .72); --lab: #10151f; --track: rgba(16, 21, 31, .14); --hair: rgba(16, 21, 31, .12);
+  --ctl: rgba(16, 21, 31, .07); --pop: #f6f8fb; --edge: rgba(16, 21, 31, .13); --ok: #0f6e3d; --warm: #8a4b00; --hot: #b3180f;
+}
+#lg { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: -1; pointer-events: none; transition: filter .4s; }
+#lg:has(+ #root.dim) { filter: brightness(.4); transition-duration: 3s; }
+/* вокруг карточек место для тени */
+.theme-liquid .full, .theme-liquid .mini { padding: 6px; }
+.theme-liquid .mini.col { width: 164px; }
+.theme-liquid .mini.strip { height: 48px; }
+.theme-liquid .cb { padding: 12px 14px; }
+.theme-liquid .cb.r1 { padding-block: 0; }
+.theme-liquid .cr { padding: 0 12px; }
+.theme-liquid .mini.sqr { width: 172px; }
+.theme-liquid .mini.sqr .cr { padding: 9px 9px 9px 10px; }
+.theme-liquid .mini.sqr .cr .bar.lo { left: 12px; right: 12px; }
+.theme-liquid #root .upd { border-radius: 999px; }
+/* индикаторы: скруглённые капсулы, линия толще */
+.theme-liquid .graph .l { stroke-width: 2; }
+.theme-liquid .graph .a { opacity: .2; }
+.theme-liquid .cores > i, .theme-liquid .cores b { border-radius: 3px; }
+.theme-liquid .tmap > i { border-radius: 8px; }
+.theme-liquid .cr .bar.lo { left: 14px; right: 14px; bottom: 4px; height: 3px; border-radius: 9px; }
+.theme-liquid .tabs, .theme-liquid .tabs button { border-radius: 999px; }
+.theme-liquid .mc-art { border-radius: 10px; }
+/* тревога: стекло подкрашено красным, а не залито */
+.theme-liquid .alarm { background-color: color-mix(in srgb, #ff3b30 34%, transparent) !important; }
+/* карточка наведения и меню: своё окно без обоев под ним, материал плотный, углы вложенные */
+.theme-liquid #hcard, .theme-liquid #pop { border-radius: 16px; }
+.theme-liquid .hc-s { border-radius: 12px; background: var(--ctl); }
