@@ -23,7 +23,6 @@ body.theme-liquid.tone-light {
 .theme-liquid .cb { padding: 13px 15px; }
 .theme-liquid .cb.r1 { padding-block: 0; }
 .theme-liquid #root .upd { border-radius: 999px; }
-.theme-liquid .cb > canvas.wxbg { display: none; }
 .theme-liquid .hd .nm { font-size: 12.5px; }
 .theme-liquid .num small { font-weight: 500; }
 

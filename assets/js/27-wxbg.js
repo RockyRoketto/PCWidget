@@ -3,13 +3,16 @@
 // Рисует <canvas> под содержимым плитки. Цвета берутся из темы: частицы — цвет текста (или --wx-p),
 // солнце — --warm (или --wx-sun), вспышка — --wx-fl, заливка — цвет карточки (--wx-f или --solid).
 // Как рисовать, задаёт тема в WX_STYLE: kind — набор форм (28-wxdraw.js — soft, 29-wxstyles.js — tick и fill,
-// 29b-wxlines.js — phos и line, 29c-wxpixel.js — pix), matrix — вывести кадр точками матрицы (ЖК-табло, Пиксели), fps — частота кадров,
+// 29b-wxlines.js — phos и line, 29c-wxpixel.js — pix, 29d-wxglass.js — glass), matrix — вывести кадр точками матрицы (ЖК-табло, Пиксели), fps — частота кадров (число или своя для каждой погоды),
 // persist — доля, на которую гаснет прошлый кадр (след у движущегося, как на экране осциллографа).
 // Стоит, когда окно скрыто, идёт игра, плитка не видна, в Windows «уменьшить движение» или выключено (CFG.wxAnim).
 // Координаты внутри — в «единицах макета»: 2 единицы на CSS-пиксель, плитка около 420×300.
 
 var WX_STYLE = {
   sheet: { kind: 'soft' },                                   // стекло: мягкие облака, свечение солнца
+  // жидкое стекло: светлая дымка, струи, тёплый свет; медленному хватает редких кадров. Кадр здесь дороже, чем в других
+  // темах: под ним заново складывается всё стекло, поэтому между редкими кадрами страница спит (lazy), а не ждёт в каждом обновлении экрана
+  liquid: { kind: 'glass', lazy: true, fps: { rain: 30, storm: 30, snow: 24, cloud: 15, fog: 15, sun: 10 } },
   gauge: { kind: 'tick' },                                   // приборная доска: деления, штрихи, без свечения
   fill: { kind: 'fill' },                                    // заливка: залитые формы, уровень воды, сугроб
   lcd: { kind: 'soft', fps: 12, matrix: { cell: 7, gap: 2, lo: .06, hi: .5, ghost: true } }, // точки табло
@@ -24,7 +27,7 @@ var WX_KINDS = {};   // наборы форм: { kit(k), sky, night, cloud, fog,
 var WX_LIST = [], wxRaf = 0;
 var wxR = Math.random;
 
-function wxRun() { return CFG && CFG.theme !== 'liquid' && CFG.wxAnim !== false && !document.hidden && !SYS.game && !(stillMQ && stillMQ.matches); }
+function wxRun() { return CFG && CFG.wxAnim !== false && !document.hidden && !SYS.game && !(stillMQ && stillMQ.matches); }
 
 // Цвет CSS → "r,g,b" через пробный элемент внутри плитки (так работают var() темы).
 function wxRgb(host, css) {
@@ -104,14 +107,18 @@ document.addEventListener('visibilitychange', wxKick);
 function wxFrame(t) {
   wxRaf = 0;
   if (!wxRun()) { WX_LIST.forEach(wxClear); setTimeout(wxKick, 1000); return; } // проверяем раз в секунду, без кадров
-  wxRaf = requestAnimationFrame(wxFrame);
   WX_LIST = WX_LIST.filter(function (o) { return o.cb.isConnected; }); // плитку пересоздали — старую забываем
+  var st = WX_STYLE[CFG.theme] || WX_STYLE.sheet, wait = 1000;
   WX_LIST.forEach(function (o) {
-    var fps = (o.kit && o.kit.style.fps) || 30;
-    if (!o.cb.offsetParent || t - o.last < 1000 / fps - 2) return;
+    var f = st.fps, fps = (f && f[o.st]) || +f || 30;
+    if (!o.cb.offsetParent) return;
+    wait = Math.min(wait, 1000 / fps);
+    if (t - o.last < 1000 / fps - 2) return;
     var dt = o.last ? Math.min(6, (t - o.last) / 16) : 1; o.last = t;
     wxDraw(o, t, dt); // 28-wxdraw.js
   });
+  if (st.lazy && wait > 45) wxRaf = setTimeout(function () { wxRaf = requestAnimationFrame(wxFrame); }, wait - 12);
+  else wxRaf = requestAnimationFrame(wxFrame);
 }
 function wxClear(o) { if (o.drawn) { o.g.clearRect(0, 0, o.W, o.H); o.drawn = false; } } // в единицах макета: масштаб холста задан в wxFit
 
