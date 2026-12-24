@@ -23,7 +23,9 @@ var CLOCK_VARS = {
   lcd: { a: ['Ана-диги', 'Точки'], d: ['Сегменты', 'Наручные'] },
   osc: { a: ['Луч', 'Вектор'], d: ['Экран', 'Развёртка'] },
   bp: { a: ['Деталь', 'Угломер'], d: ['Штамп', 'Размер'] },
-  pixel: { a: ['Круг', 'Блоки'], d: ['3×5', 'Полоса'] }
+  pixel: { a: ['Круг', 'Блоки'], d: ['3×5', 'Полоса'] },
+  // у стекла есть третий циферблат: классический с минутами и датой, как в «Заливке»
+  liquid: { a: ['Минимал', 'Кольцо', 'С минутами'], d: ['Тонкие', 'Полоса дня'] }
 };
 function clockVars(view, theme) { var v = CLOCK_VARS[theme || CFG.theme] || CLOCK_VARS.sheet; return [view === 'analog' ? 'Классика' : 'Обычные'].concat(view === 'analog' ? v.a : v.d); }
 var CALS = { day: 'День', week: 'Неделя', month: 'Месяц' };
@@ -135,6 +137,7 @@ function mergeCfg(saved) {
   ['refract', 'wxDays', 'wxAnim', 'clock24', 'clockHand', 'clockDate'].forEach(function (k) { c[k] = saved[k] !== false; });
   if (CLOCKS[saved.clockView]) c.clockView = saved.clockView;
   ['clockA', 'clockD', 'calV'].forEach(function (k) { if ([0, 1, 2].indexOf(saved[k]) >= 0) c[k] = saved[k]; });
+  if (saved.clockA === 3) c.clockA = 3;
   if (CALS[saved.calView]) c.calView = saved.calView;
   if (SCALES.indexOf(saved.scale) >= 0) c.scale = saved.scale;
   if (!old && saved.glass >= 20 && saved.glass <= 95) c.glass = Math.round(saved.glass);

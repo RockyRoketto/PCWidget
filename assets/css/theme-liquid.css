@@ -75,7 +75,13 @@ body.theme-liquid.tone-light {
 /* часы: светлый циферблат на стекле, только часы, секундная оранжевая */
 .theme-liquid .face-cb:has(.dial) { padding: 10px; }
 .theme-liquid .dial { width: min(100%, 146px); background: var(--ctl); border-radius: 50%; }
-.theme-liquid .dial .mn, .theme-liquid .dial .dt { display: none; }
+.theme-liquid .dial:not(.mins) .mn, .theme-liquid .dial:not(.mins) .dt { display: none; }
+/* «С минутами»: без диска под стрелками, крупные жирные цифры, тёплая секундная и число */
+.theme-liquid .dial.mins { background: none; --sec: #ff8a75; }
+.theme-liquid.tone-light .dial.mins { --sec: #d9452b; }
+.theme-liquid .dial.mins .hn { font-size: 24px; font-weight: 700; }
+.theme-liquid .dial.mins .blade { stroke-width: 8; }
+.theme-liquid .dial.mins .dtk { opacity: .5; }
 .theme-liquid .dial .dtk { opacity: .35; transform-box: view-box; }
 .theme-liquid .hn { font-size: 25px; font-weight: 500; }
 .theme-liquid .blade { stroke-width: 7; }

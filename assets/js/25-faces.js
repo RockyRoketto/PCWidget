@@ -66,7 +66,12 @@ function analogFace() {
   };
 }
 function clockFace() {
-  if (CFG.clockView === 'analog') return CFG.clockA ? themedAnalog(CFG.clockA) : analogFace();
+  if (CFG.clockView === 'analog') {
+    if (CFG.clockA === 1 || CFG.clockA === 2) return themedAnalog(CFG.clockA);
+    var f = analogFace(); // вариант 3 есть только у стекла, в других темах это обычная «Классика»
+    if (CFG.clockA === 3) $('.dial', f.el).classList.add('mins');
+    return f;
+  }
   return CFG.clockD ? themedDigital(CFG.clockD) : digitalFace();
 }
 
