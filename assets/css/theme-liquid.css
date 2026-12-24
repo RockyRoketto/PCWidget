@@ -22,6 +22,8 @@ body.theme-liquid.tone-light {
 .theme-liquid .full, .theme-liquid .mini { padding: 8px; }
 .theme-liquid .cb { padding: 13px 15px; }
 .theme-liquid .cb.r1 { padding-block: 0; }
+/* небо погоды не доходит до края: светлая кромка стекла остаётся видна */
+.theme-liquid .cb > canvas.wxbg { inset: 1.5px; width: calc(100% - 3px); height: calc(100% - 3px); border-radius: calc(var(--r) - 1.5px); }
 .theme-liquid #root .upd { border-radius: 999px; }
 .theme-liquid .hd .nm { font-size: 12.5px; }
 .theme-liquid .num small { font-weight: 500; }
