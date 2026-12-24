@@ -2,6 +2,12 @@
 
 [Русский](CHANGELOG.md)
 
+## 1.7.1
+
+- The theme is picked from a drop-down list, so the menu and settings are more compact.
+- Liquid Glass: a new analog clock face with minute numbers and the date.
+- Fixed: when a Windows policy elevates only signed programs, the Start menu icon did not open the widget ("A referral was returned from the server"). It works after this update.
+
 ## 1.7.0
 
 - New Liquid Glass theme: clear cards refract your desktop wallpaper, and tiles look like macOS widgets.
