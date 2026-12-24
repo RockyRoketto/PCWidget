@@ -5,8 +5,8 @@
 // Рисуем только когда сдвинулось окно или плитки, в покое холст ничего не стоит.
 // Тон «как в Windows» здесь следует за обоями, как у Apple: на светлых текст тёмный, на остальных белый.
 
-var LG = { cv: null, gl: null, img: null, parts: [], fit: 'fill', color: '', at: null, wall: null, wallKey: '', sig: '', raf: 0, light: null };
-var LG_WALL_MAX = 2560, LG_LUM = 16; // сторона экрана с обоями; ячейка карты яркости в его пикселях
+var LG = { cv: null, gl: null, img: null, blob: null, busy: false, imgT: 0, parts: [], fit: 'fill', color: '', at: null, wall: null, wallKey: '', sig: '', raf: 0, light: null };
+var LG_WALL_MAX = 2560, LG_LUM = 8; // сторона экрана с обоями; ячейка карты яркости в его пикселях
 var lgCalm = window.matchMedia ? window.matchMedia('(prefers-reduced-transparency: reduce)') : null;
 
 function lgOn() { return !!CFG && CFG.theme === 'liquid'; }
@@ -23,11 +23,18 @@ window.__wall = function (op, v) {
     LG.parts.push(b); return;
   }
   LG.fit = v.fit; LG.color = v.color;
-  var done = function (img) { if (LG.img && LG.img.close) LG.img.close(); LG.img = img; LG.wallKey = ''; lgDraw(true); };
-  var parts = LG.parts; LG.parts = [];
-  if (!parts.length) { done(null); return; }
-  createImageBitmap(new Blob(parts)).then(done, function () { LG.color = ''; done(null); }); // формат не открылся: без преломления
+  lgFree(); LG.blob = LG.parts.length ? new Blob(LG.parts) : null; LG.parts = []; LG.wallKey = '';
+  lgDraw(true);
 };
+// Распакованные обои занимают десятки мегабайт: держим сжатый файл, картинку открываем, когда экран надо собрать заново.
+function lgFree() { clearTimeout(LG.imgT); if (LG.img && LG.img.close) LG.img.close(); LG.img = null; }
+function lgOpen() {
+  var blob = LG.blob;
+  if (LG.busy) return;
+  LG.busy = true;
+  createImageBitmap(blob).then(function (img) { LG.busy = false; if (LG.blob === blob && lgOn()) LG.img = img; else img.close(); lgDraw(true); },
+    function () { LG.busy = false; if (LG.blob === blob) { LG.blob = null; LG.color = ''; } lgDraw(true); }); // формат не открылся: без преломления
+}
 window.__wallAt = function (x, y, w, h) { LG.at = { x: x, y: y, w: w, h: h }; lgDraw(); };
 
 // Куда Windows кладёт картинку на экране sw x sh.
@@ -39,12 +46,14 @@ function lgFit(fit, iw, ih, sw, sh) {
 }
 // Экран с обоями: матовый и почти резкий, и карта яркости. Готовится один раз, пока не сменились обои или плотность.
 function lgWall() {
-  if (!lgRefract() || !LG.at || (!LG.img && !LG.color)) return null;
+  if (!lgRefract() || !LG.at || (!LG.blob && !LG.color)) return null;
   var dens = lgDens(), key = [LG.at.w, LG.at.h, dens, devicePixelRatio].join();
   if (LG.wall && LG.wallKey === key) return LG.wall;
-  var k = Math.min(1, LG_WALL_MAX / LG.at.w), w = Math.round(LG.at.w * k), h = Math.round(LG.at.h * k), px = devicePixelRatio * k;
-  var make = function (blur) {
-    var c = document.createElement('canvas'), g = c.getContext('2d'); c.width = w; c.height = h;
+  if (LG.blob && !LG.img) { lgOpen(); return LG.wall; }
+  clearTimeout(LG.imgT); LG.imgT = setTimeout(lgFree, 4000); // плотность могут ещё двигать
+  var k0 = Math.min(1, LG_WALL_MAX / LG.at.w);
+  var make = function (blur, k) {
+    var w = Math.round(LG.at.w * k), h = Math.round(LG.at.h * k), px = devicePixelRatio * k, c = document.createElement('canvas'), g = c.getContext('2d'); c.width = w; c.height = h;
     g.fillStyle = LG.color || '#000'; g.fillRect(0, 0, w, h);
     if (!LG.img) return c;
     if (blur) g.filter = 'blur(' + (blur * px).toFixed(2) + 'px)';
@@ -54,8 +63,8 @@ function lgWall() {
     else g.drawImage(LG.img, f[0], f[1], f[2], f[3]);
     return c;
   };
-  var soft = make(1.5 + 11 * dens * dens), sharp = make(2.1), m = document.createElement('canvas'), g = m.getContext('2d');
-  m.width = Math.ceil(w / LG_LUM); m.height = Math.ceil(h / LG_LUM);
+  var soft = make(1.5 + 11 * dens * dens, k0 / 2), sharp = make(2.1, k0), m = document.createElement('canvas'), g = m.getContext('2d');
+  m.width = Math.ceil(soft.width / LG_LUM); m.height = Math.ceil(soft.height / LG_LUM);
   g.imageSmoothingQuality = 'high'; g.drawImage(soft, 0, 0, m.width, m.height);
   LG.wallKey = key;
   return (LG.wall = { soft: soft, sharp: sharp, lum: g.getImageData(0, 0, m.width, m.height), sent: false });
@@ -90,9 +99,9 @@ function lgDraw(force) {
   if (force) LG.sig = '';
   if (!LG.raf) LG.raf = requestAnimationFrame(function () { LG.raf = 0; lgPaint(); });
 }
-function lgDrop() { if (LG.gl) LG.gl.lose(); if (LG.cv) LG.cv.remove(); LG.cv = LG.gl = null; if (LG.wall) LG.wall.sent = false; LG.sig = ''; }
+function lgDrop() { if (LG.gl) LG.gl.lose(); if (LG.cv) LG.cv.remove(); LG.cv = LG.gl = null; LG.wall = null; LG.sig = ''; }
 function lgPaint() {
-  if (!lgOn()) { if (LG.cv) lgDrop(); LG.img = LG.wall = LG.light = null; return; }
+  if (!lgOn()) { if (LG.cv) lgDrop(); lgFree(); LG.blob = LG.wall = LG.light = null; return; }
   if (editing) lgDraw(); // плитки таскают мышью: стекло едет за ними
   var d = window.devicePixelRatio || 1, list = lgRects(d), W = Math.round(innerWidth * d), H = Math.round(innerHeight * d), zoom = CFG.scale / 100, wall = lgWall();
   if (wall && CFG.tone === 'auto') { // с запасом, чтобы тон не мигал на границе
@@ -110,7 +119,7 @@ function lgPaint() {
   if (!LG.gl) return;
   LG.sig = sig;
   if (LG.cv.width !== W || LG.cv.height !== H) { LG.cv.width = W; LG.cv.height = H; }
-  if (wall && !wall.sent) { LG.gl.walls(wall.soft, wall.sharp); wall.sent = true; }
+  if (wall && !wall.sent) { LG.gl.walls(wall.soft, wall.sharp); wall.sent = true; wall.soft.width = wall.sharp.width = 0; wall.soft = wall.sharp = null; } // дальше они живут в видеопамяти
   var light = isLight(), dens = lgDens();
   list.forEach(function (q) { q.r = Math.min(q.r * zoom * d, q.h / 2, q.w / 2); lgTone(q, wall, light, dens); });
   LG.gl.draw({ W: W, H: H, d: d, light: light, has: !!wall, flat: lgCalm && lgCalm.matches ? .94 : (light ? .5 : .4) + .42 * dens, at: LG.at }, list);
