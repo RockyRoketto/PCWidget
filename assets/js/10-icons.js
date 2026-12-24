@@ -55,6 +55,15 @@ var ICONS = (function () {
 })();
 // Образец темы для меню и настроек: маленькая ячейка в её материале (menu.css).
 function themeSwatch(k) { return '<span class="swt swt-' + k + '"><i></i></span>'; }
+// Выбор темы выпадающим списком: тем много и будет больше. attrs(k) — что делает строка списка.
+function themePicker(open, attrs) {
+  return '<div class="thsel"><button class="thm thm-head" data-fold aria-expanded="' + !!open + '">' + themeSwatch(CFG.theme) +
+    '<span>' + THEMES[CFG.theme] + '</span>' + I('chev') + '</button><div class="thm-list"' + (open ? '' : ' hidden') + '>' +
+    Object.keys(THEMES).map(function (k) {
+      var on = CFG.theme === k;
+      return '<button class="thm' + (on ? ' on' : '') + '" ' + attrs(k) + '>' + themeSwatch(k) + '<span>' + THEMES[k] + '</span>' + (on ? I('check') : '') + '</button>';
+    }).join('') + '</div></div>';
+}
 function I(name) { return '<span class="i">' + ICONS[name] + '</span>'; }
 
 // Картинки режимов для настроек и меню: подложка и блоки на ней [x, y, ширина, высота].

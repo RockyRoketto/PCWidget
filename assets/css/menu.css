@@ -6,10 +6,18 @@
 .mseg button { display: grid; justify-items: center; gap: 1px; padding: 4px 0 3px; border-radius: 6px; color: var(--dim); font-size: 10px; }
 .mseg button.on { background: var(--track); color: var(--text); }
 .mseg svg { height: 18px; }
-.mthemes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; padding: 0 2px 4px; }
-.mthemes button { display: grid; justify-items: center; gap: 4px; padding: 6px 0 5px; border-radius: 7px; font-size: 11px; color: var(--dim); }
-.mthemes button:hover { background: var(--ctl); }
-.mthemes button.on { color: var(--text); box-shadow: inset 0 0 0 1.5px var(--accent); }
+/* выбор темы: строка с текущей и список под ней */
+.thsel { padding: 0 2px 4px; }
+.thm { display: flex; width: 100%; align-items: center; gap: 10px; padding: 5px 8px; border-radius: 7px; text-align: left; }
+.thm > span:nth-child(2) { flex: 1; }
+.thm:hover { background: var(--ctl); }
+.thm .swt { zoom: .65; flex: none; }
+.thm .i { color: var(--dim); }
+.thm.on .i { color: var(--accent); }
+.thm-head { background: var(--ctl); }
+.thm-head[aria-expanded="true"] .i { transform: rotate(180deg); }
+.thm-list { margin-top: 3px; max-height: 252px; overflow: hidden auto; scrollbar-width: thin; scrollbar-color: var(--track) transparent; }
+.thm-list[hidden] { display: none; }
 .mi { display: flex; width: 100%; align-items: center; gap: 10px; padding: 7px 10px; border-radius: 7px; text-align: left; }
 .mi:hover { background: var(--ctl); }
 .mi .i { color: var(--dim); }

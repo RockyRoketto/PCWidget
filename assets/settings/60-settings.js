@@ -103,7 +103,7 @@ function claudeOpts() {
   if (fresh) return hint('Лимиты уже приходят, подключать не нужно', ' s-ok');
   return '<div class="ol">Лимиты' + ghost('claudemod:1', 'Подключить') + '</div>' + hint('Виджет положит маленький мод в папку .claude/skills. Настройки Claude не меняются, токены не тратятся.') + err;
 }
-var setState = { tab: 'look', open: '', sure: false };
+var setState = { tab: 'look', open: '', sure: false, themes: false };
 
 // Свой цвет плитки: «как было», готовые и любой.
 function colorOpts(key) {
@@ -170,8 +170,7 @@ function aboutRows() {
 
 var SET_BODY = {
   look: function () {
-    return grp('Тема', ['<div class="cards c4">' + Object.keys(THEMES).map(function (k) {
-        return '<button class="card tcard' + (CFG.theme === k ? ' on' : '') + '" data-k="theme" data-v="' + k + '">' + themeSwatch(k) + THEMES[k] + '</button>'; }).join('') + '</div>'], '', true) +
+    return grp('Тема', [themePicker(setState.themes, function (k) { return 'data-k="theme" data-v="' + k + '"'; })], '', true) +
       grp('Оформление', [
         gi(label('Тон') + segment('tone', Object.keys(TONES).map(function (k) { return [k, TONES[k]]; }), CFG.tone)),
         gi(colorBlock()), gi(densityBlock()),
@@ -242,6 +241,7 @@ function buildSettings() {
   }
   function closePop() {
     if (setState.open) { setState.open = ''; placePop(); return true; }
+    if (setState.themes) { setState.themes = false; render(); return true; }
     if (profCancel()) { render(); return true; } // Esc отменяет правку имени профиля
     return false;
   }
@@ -278,6 +278,7 @@ function buildSettings() {
     if (!d.prof && profCancel() && !d.tab) render();
     if (d.sys !== 'reset' && setState.sure) { setState.sure = false; if (!d.tab) render(); }
     if (b.hasAttribute('data-done')) post('close');
+    else if (b.hasAttribute('data-fold')) { setState.themes = !setState.themes; render(); }
     else if (d.tab) { setState.tab = d.tab; render(true); post('tab:' + d.tab); }
     else if (d.prof) { profClick(b); render(); }
     else if (d.open) { setState.open = setState.open === d.open ? '' : d.open; placePop(); }
@@ -288,7 +289,7 @@ function buildSettings() {
     else if (b.hasAttribute('data-tc')) { setTileColor(b.parentNode, d.tc); changed(); }
     else if (d.acc) { CFG.accent = d.acc; changed(); colorMarks(body); }
     else if (d.pal) { CFG.pal = d.pal; changed(); colorMarks(body); }
-    else if (d.k === 'theme' || d.k === 'tone') { CFG[d.k] = d.v; changed(); render(); }
+    else if (d.k === 'theme' || d.k === 'tone') { CFG[d.k] = d.v; setState.themes = false; changed(); render(); }
     else if (d.k && d.k.indexOf('thin:') === 0) { var tid = d.k.slice(5); if (d.v === '1') CFG.thin[tid] = 1; else delete CFG.thin[tid]; changed(); pick(b); }
     else if (d.k === 'clockView') { CFG.clockView = d.v; changed(); render(); } // у стрелок свои параметры
     else if (d.k === 'clockA' || d.k === 'clockD' || d.k === 'calV') { CFG[d.k] = Number(d.v); changed(); render(); }

@@ -19,13 +19,23 @@
     });
     pop.style.zoom = o.scale / 100;
     pop.innerHTML = o.html;
+    size();
+  };
+  function size() {
     var r = pop.getBoundingClientRect();
     post('size:' + Math.ceil(r.width) + ',' + Math.ceil(r.height));
-  };
+  }
   // Меню: нажатия уходят в Go, Esc закрывает.
   document.addEventListener('click', function (e) {
     var b = e.target.closest('[data-cmd]');
     if (b) post('cmd:' + b.getAttribute('data-cmd'));
+    var f = e.target.closest('[data-fold]'); // список тем раскрывается на месте, окно подрастает
+    if (f) {
+      var list = f.nextElementSibling;
+      list.hidden = !list.hidden;
+      f.setAttribute('aria-expanded', !list.hidden);
+      size();
+    }
   });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') post('close'); });
   document.addEventListener('contextmenu', function (e) { e.preventDefault(); });

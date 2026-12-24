@@ -11,7 +11,6 @@
 .stabs button.on { color: var(--text); border-bottom-color: var(--accent); }
 .stabs button.on .i { color: var(--accent); }
 .sbody { flex: 1; min-height: 0; overflow: hidden auto; scrollbar-width: thin; scrollbar-color: var(--track) transparent; padding: 2px 18px 12px; }
-.cards .tcard { flex-direction: column; gap: 6px; padding: 8px 4px 6px; justify-content: center; }
 .c5 { grid-template-columns: repeat(5, 1fr); gap: 5px; }
 .c5 .card { padding: 6px 2px 5px; font-size: 11px; }
 .c5 .card svg { height: 22px; }
@@ -34,7 +33,6 @@
 .card:hover { color: var(--text); }
 .card.on { border-color: var(--accent); color: var(--text); box-shadow: inset 0 0 0 1px var(--accent); }
 .card svg { height: 26px; }
-.tcard { display: flex; align-items: center; gap: 9px; justify-content: flex-start; padding: 6px; text-align: left; }
 .sw4 { width: 44px; height: 30px; flex: none; border-radius: 6px; padding: 5px; display: grid; align-content: center; gap: 4px; border: 1px solid rgba(255, 255, 255, .14); }
 .sw4 i { height: 4px; border-radius: 4px; display: block; }
 .seg { display: flex; background: var(--ctl); border-radius: 8px; padding: 3px; }
@@ -127,4 +125,5 @@
 .row small .bad { color: var(--hot); }
 .row .g small { margin-top: 1px; line-height: 1.35; }
 .how { margin: 8px 2px 0; }
-.tcard { text-align: center; line-height: 14px; }
+.sbody .thm-list { max-height: none; }
+.sbody .thsel { padding: 0; font-size: 13px; }
