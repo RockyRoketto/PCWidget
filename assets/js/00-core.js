@@ -57,7 +57,11 @@ function fitColor(c) {
 
 // Светлая или тёмная сейчас: своя настройка или как в Windows (WebView2 следует системе).
 var darkMQ = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
-function isLight() { return CFG.tone === 'light' || (CFG.tone === 'auto' && !!darkMQ && !darkMQ.matches); }
+// У «Жидкого стекла» тон «как в Windows» подсказывают обои (34-glass.js).
+function isLight() {
+  if (CFG.theme === 'liquid' && CFG.tone === 'auto' && typeof LG !== 'undefined' && LG.light !== null) return LG.light;
+  return CFG.tone === 'light' || (CFG.tone === 'auto' && !!darkMQ && !darkMQ.matches);
+}
 function toneKey() { return isLight() ? 'light' : 'dark'; }
 // Ключ оформления окна для Go: тема и светлость (стекло у «Листа» разное).
 function styleKey() { return CFG.theme + ':' + toneKey(); }
@@ -75,7 +79,8 @@ function gradOf(stops) { return 'linear-gradient(155deg,' + stops[0] + ',' + sto
 function themeVars() {
   var a = CFG.theme === 'gauge' ? (isLight() ? '#2f5d5c' : '#e9dfc3') : CFG.theme === 'lcd' ? (isLight() ? '#1b2617' : '#dbe9bd') :
     CFG.theme === 'osc' ? (isLight() ? '#0b8a44' : '#5dff9a') : CFG.theme === 'bp' ? (isLight() ? '#1d56a8' : '#d6e7fb') :
-    CFG.theme === 'pixel' ? (isLight() ? '#7fb6f0' : '#7cc6ff') : CFG.theme === 'fill' ? fitColor(palStops()[1]) : accentColor();
+    CFG.theme === 'pixel' ? (isLight() ? '#7fb6f0' : '#7cc6ff') : CFG.theme === 'fill' ? fitColor(palStops()[1]) :
+    CFG.theme === 'liquid' && CFG.accent === 'win' ? (isLight() ? '#10151f' : '#ffffff') : accentColor(); // прозрачное стекло Apple одноцветное
   return { '--glass': CFG.glass / 100, '--accent': a, '--on-accent': accentOn(a), '--pal': gradOf(palStops()) };
 }
 function setThemeVars(style, density) {

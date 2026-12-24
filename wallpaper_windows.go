@@ -55,13 +55,20 @@ func setWall(on bool) {
 	}
 }
 
+// checkWallSoon — для обработчиков сообщений окна: внутри них Windows запрещает вызовы COM (0x8001010D).
+func checkWallSoon() { runOnUI(checkWall) }
+
 // checkWall читает обои под окном и, если они сменились, отправляет их странице.
 func checkWall() {
 	if !wall.on || app.cr == nil || !app.ready {
 		return
 	}
-	wall.mon, _, _ = pMonitorFromWindow.Call(app.hwnd, monitorNearest)
-	w := readWall()
+	mon, _, _ := pMonitorFromWindow.Call(app.hwnd, monitorNearest)
+	w, ok := readWall(mon)
+	if !ok {
+		return // остаются прежние обои, следующая проверка через полминуты
+	}
+	wall.mon = mon
 	stamp := ""
 	if st, err := os.Stat(w.path); w.path != "" && err == nil {
 		stamp = fmt.Sprint(st.ModTime().UnixNano(), st.Size())
@@ -102,23 +109,23 @@ func sendWallPlace() {
 		return
 	}
 	if mon, _, _ := pMonitorFromWindow.Call(app.hwnd, monitorNearest); mon != wall.mon {
-		checkWall() // переехали на другой монитор: там свои обои
+		checkWallSoon() // переехали на другой монитор: там свои обои
 		return
 	}
 	r, a := windowRect(app.hwnd), wall.area
 	app.cr.Eval(fmt.Sprintf("window.__wallAt(%d,%d,%d,%d)", r.L-a.L, r.T-a.T, a.R-a.L, a.B-a.T))
 }
 
-func readWall() wallInfo {
+func readWall(mon uintptr) (wallInfo, bool) {
 	mi := monitorInfo{size: uint32(unsafe.Sizeof(monitorInfo{}))}
-	pGetMonitorInfo.Call(wall.mon, uintptr(unsafe.Pointer(&mi)))
+	pGetMonitorInfo.Call(mon, uintptr(unsafe.Pointer(&mi)))
 	w := wallInfo{fit: "fill", area: mi.monitor}
 	var dw *rtObj
 	r, _, _ := pCoCreateInstance.Call(uintptr(unsafe.Pointer(&clsidDesktopWallpaper)), 0, 4, // CLSCTX_LOCAL_SERVER
 		uintptr(unsafe.Pointer(&iidDesktopWallpaper)), uintptr(unsafe.Pointer(&dw)))
 	if int32(r) < 0 || dw == nil {
 		logf("wallpaper: hr 0x%08X", uint32(r))
-		return w
+		return w, false
 	}
 	defer dw.release()
 
@@ -157,5 +164,5 @@ func readWall() wallInfo {
 	if w.fit == "span" && all.R > all.L {
 		w.area = all
 	}
-	return w
+	return w, true
 }

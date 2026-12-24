@@ -24,7 +24,7 @@ var WX_KINDS = {};   // наборы форм: { kit(k), sky, night, cloud, fog,
 var WX_LIST = [], wxRaf = 0;
 var wxR = Math.random;
 
-function wxRun() { return CFG && CFG.wxAnim !== false && !document.hidden && !SYS.game && !(stillMQ && stillMQ.matches); }
+function wxRun() { return CFG && CFG.theme !== 'liquid' && CFG.wxAnim !== false && !document.hidden && !SYS.game && !(stillMQ && stillMQ.matches); }
 
 // Цвет CSS → "r,g,b" через пробный элемент внутри плитки (так работают var() темы).
 function wxRgb(host, css) {

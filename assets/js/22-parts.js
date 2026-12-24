@@ -12,6 +12,7 @@ function makeViz(kind) {
   if (kind === 'cores') return coresViz();
   if (kind === 'map') return memMapViz();
   if (t === 'fill') return fillViz(kind);
+  if (t === 'liquid' && (kind === 'graph' || kind === 'level')) return ringViz(); // 34-glass.js
   if (t === 'gauge') return kind === 'net' ? histViz() : tickViz(kind === 'run');
   if (t === 'lcd') return kind === 'graph' || kind === 'net' ? histViz() : tickViz(kind === 'run');
   if (t === 'osc') return kind === 'graph' || kind === 'net' ? lineViz() : tickViz(kind === 'run');

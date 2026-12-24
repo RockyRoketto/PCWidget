@@ -1,37 +1,126 @@
-/* Тема «Жидкое стекло»: отдельные стеклянные карточки, материал рисует холст #lg (34-glass.js).
-   Стекло только одним слоем: внутри карточек обычные полупрозрачные заливки. Цвет несёт лишь индикатор. */
-body.theme-liquid { --R: 0; --r: 22px; --r2: 18px; --vw: 500; --vw2: 500; --a: var(--accent); --sheet: transparent; --tile: transparent; --tile2: transparent; }
+/* Тема «Жидкое стекло»: материал рисует холст #lg (33-glass-gl.js, 34-glass.js), плитки собраны как виджеты macOS:
+   название сверху, крупное тонкое число внизу, справа кольцо, строки списков через волосок, всё одного цвета.
+   Шрифт San Francisco, если он есть в системе (вшивать его лицензия не даёт), иначе Inter или Segoe UI. */
+body.theme-liquid {
+  --font: "SF Pro Text", "SF Pro", Inter, "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+  --vf: "SF Pro Display", "SF Pro", Inter, "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif;
+  --R: 0; --r: 22px; --r2: 18px; --vw: 300; --vw2: 500; --a: var(--accent); --sheet: transparent; --tile: transparent; --tile2: transparent;
+  --sh: 0 0 3px var(--shc); --shf: drop-shadow(0 0 2px var(--shc)); --sec: #ff9f0a;
+}
 body.theme-liquid.tone-dark {
-  --text: #fff; --dim: rgba(255, 255, 255, .74); --lab: #fff; --track: rgba(255, 255, 255, .2); --hair: rgba(255, 255, 255, .16);
-  --ctl: rgba(255, 255, 255, .12); --pop: #23262f; --edge: rgba(255, 255, 255, .14); --ok: #8ceab0; --warm: #ffcf70; --hot: #ff9488;
+  --text: #fff; --dim: rgba(255, 255, 255, .72); --lab: #fff; --track: rgba(255, 255, 255, .22); --hair: rgba(255, 255, 255, .18);
+  --ctl: rgba(255, 255, 255, .16); --pop: #23262f; --edge: rgba(255, 255, 255, .14); --ok: #8ceab0; --warm: #ffd27a; --hot: #ff9a8f;
 }
 body.theme-liquid.tone-light {
-  --text: #10151f; --dim: rgba(16, 21, 31, .72); --lab: #10151f; --track: rgba(16, 21, 31, .14); --hair: rgba(16, 21, 31, .12);
-  --ctl: rgba(16, 21, 31, .07); --pop: #f6f8fb; --edge: rgba(16, 21, 31, .13); --ok: #0f6e3d; --warm: #8a4b00; --hot: #b3180f;
+  --text: #10151f; --dim: rgba(16, 21, 31, .7); --lab: #10151f; --track: rgba(16, 21, 31, .15); --hair: rgba(16, 21, 31, .14);
+  --ctl: rgba(16, 21, 31, .09); --pop: #f6f8fb; --edge: rgba(16, 21, 31, .13); --ok: #0f6e3d; --warm: #8a4b00; --hot: #b3180f; --sec: #e07a00;
 }
 #lg { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: -1; pointer-events: none; transition: filter .4s; }
 #lg:has(+ #root.dim) { filter: brightness(.4); transition-duration: 3s; }
+
 /* вокруг карточек место для тени */
-.theme-liquid .full, .theme-liquid .mini { padding: 6px; }
-.theme-liquid .mini.col { width: 164px; }
-.theme-liquid .mini.strip { height: 48px; }
-.theme-liquid .cb { padding: 12px 14px; }
+.theme-liquid .full, .theme-liquid .mini { padding: 8px; }
+.theme-liquid .cb { padding: 13px 15px; }
 .theme-liquid .cb.r1 { padding-block: 0; }
-.theme-liquid .cr { padding: 0 12px; }
-.theme-liquid .mini.sqr { width: 172px; }
-.theme-liquid .mini.sqr .cr { padding: 9px 9px 9px 10px; }
-.theme-liquid .mini.sqr .cr .bar.lo { left: 12px; right: 12px; }
 .theme-liquid #root .upd { border-radius: 999px; }
-/* индикаторы: скруглённые капсулы, линия толще */
-.theme-liquid .graph .l { stroke-width: 2; }
-.theme-liquid .graph .a { opacity: .2; }
+.theme-liquid .cb > canvas.wxbg { display: none; }
+.theme-liquid .hd .nm { font-size: 12.5px; }
+.theme-liquid .num small { font-weight: 500; }
+
+/* число внизу слева, кольцо справа; второе число и проценты стоят внутри кольца */
+.theme-liquid .md .v { font-size: 38px; line-height: 38px; letter-spacing: -.035em; }
+.theme-liquid .md .v small { font-size: 14px; line-height: 0; letter-spacing: 0; }
+.theme-liquid .tile:not([data-h="1"]) .cb:not(.fz, .r1) > .md { margin-block: auto -3px; }
+.ringv { fill: none; stroke-width: 4.2; stroke-linecap: round; }
+.ringv .tr { stroke: var(--track); }
+.ringv .pg { stroke: var(--a); transition: stroke-dasharray .5s; }
+.theme-liquid .cb > .ringv { position: absolute; right: 14px; bottom: 13px; width: 54px; height: 54px; z-index: 0; filter: none; }
+.theme-liquid .cb:has(> .ringv) > .md { position: static; flex-direction: column; align-items: flex-start; gap: 2px; padding-right: 58px; }
+.theme-liquid .cb:has(> .ringv) > .md .v2 { position: absolute; right: 14px; bottom: 11px; width: 54px; margin: 0; text-align: center; font-size: 16px; line-height: 54px; font-weight: 600; letter-spacing: -.02em; }
+.theme-liquid .cb:has(> .ringv) > .md .v2 small { font-size: 10px; margin-left: 0; color: inherit; }
+.theme-liquid .cb:has(> .ringv) > .md .c2 { margin: 0; align-self: flex-start; text-align: left; line-height: 13px; }
+.theme-liquid .cb:has(> .ringv):has(.c2:not(:empty)) .md .v { font-size: 32px; line-height: 32px; }
+.theme-liquid .tile[data-h="1"] .cb > .ringv { width: 32px; height: 32px; bottom: 10px; right: 13px; }
+.theme-liquid .tile[data-h="1"] .cb:has(> .ringv) > .md { flex-direction: row; padding-right: 40px; }
+.theme-liquid .tile[data-h="1"] .cb:has(> .ringv) > .md .v2 { bottom: 8px; right: 13px; width: 32px; line-height: 32px; font-size: 11px; }
+.theme-liquid .tile[data-h="1"] .cb:has(> .ringv) > .md .v2 small { display: none; }
+.theme-liquid .tile[data-h="1"] .cb:not(.r1) .md .v { font-size: 24px; line-height: 28px; }
+.theme-liquid .tile[data-h="1"] .two .ringv { display: none; }
+.theme-liquid .tile[data-h="1"] .two .cb > .md { padding-right: 0; }
 .theme-liquid .cores > i, .theme-liquid .cores b { border-radius: 3px; }
 .theme-liquid .tmap > i { border-radius: 8px; }
-.theme-liquid .cr .bar.lo { left: 14px; right: 14px; bottom: 4px; height: 3px; border-radius: 9px; }
-.theme-liquid .tabs, .theme-liquid .tabs button { border-radius: 999px; }
-.theme-liquid .mc-art { border-radius: 10px; }
-/* тревога: стекло подкрашено красным, а не залито */
-.theme-liquid .alarm { background-color: color-mix(in srgb, #ff3b30 34%, transparent) !important; }
-/* карточка наведения и меню: своё окно без обоев под ним, материал плотный, углы вложенные */
+
+/* графики сети и энергии: толще, без рамок */
+.theme-liquid .graph { flex: 0 0 22px; height: 22px; min-height: 0; order: 1; }
+.theme-liquid .cb:has(> .graph) > .md { order: 2; }
+.theme-liquid .tile:not([data-h="1"]) .cb:has(> .graph) > .md { align-items: flex-end; }
+.theme-liquid .cb:has(> .graph) .md .v { font-size: 30px; line-height: 32px; }
+.theme-liquid .graph .l { stroke-width: 2; }
+.theme-liquid .graph .a { opacity: .16; }
+
+/* строки: у дисков капсулы, у процессов и дня тонкие разделители */
+.theme-liquid .bar { height: 5px; border-radius: 9px; }
+.theme-liquid .ls { gap: 0; margin-bottom: -4px; }
+.theme-liquid .ln > .n { font-weight: 500; }
+.theme-liquid .ln > .w { font-family: var(--vf); }
+:is(.theme-liquid) :is([data-id=procs], [data-id=day]) .ln > .bar { display: none; }
+.theme-liquid :is([data-id=procs], [data-id=day]) .ln + .ln { box-shadow: inset 0 .5px 0 var(--hair), inset 0 1px 0 var(--hair); }
+.theme-liquid :is([data-id=procs], [data-id=day]) .ln:has(> .w:empty) { box-shadow: none; }
+.theme-liquid .tabs { border-radius: 999px; padding: 2px; }
+.theme-liquid .tabs button { border-radius: 999px; }
+.theme-liquid .cb.r1 .ax b { font-weight: 500; }
+
+/* часы: светлый циферблат на стекле, только часы, секундная оранжевая */
+.theme-liquid .face-cb:has(.dial) { padding: 10px; }
+.theme-liquid .dial { width: min(100%, 146px); background: var(--ctl); border-radius: 50%; }
+.theme-liquid .dial .mn, .theme-liquid .dial .dt { display: none; }
+.theme-liquid .dial .dtk { opacity: .35; transform-box: view-box; }
+.theme-liquid .hn { font-size: 25px; font-weight: 500; }
+.theme-liquid .blade { stroke-width: 7; }
+.theme-liquid .pin { fill: var(--text); }
+.theme-liquid .tile[data-m=clock] .md .v { font-size: 54px; line-height: 54px; }
+.theme-liquid .tile[data-m=clock]:not(.w2) .cb.sec .md .v { font-size: 31px; }
+/* календарь: месяц заглавными, сегодня в сплошном круге */
+.theme-liquid .chead { font-size: 11px; letter-spacing: .04em; text-transform: uppercase; }
+.theme-liquid .cgrid { font-weight: 500; }
+.theme-liquid .cw { font-size: 9.5px; text-transform: uppercase; }
+.theme-liquid .we, .theme-liquid .cw.we { color: var(--dim); }
+.theme-liquid .cnum { font-weight: 300 !important; letter-spacing: -.04em; }
+.theme-liquid .cday b { text-transform: uppercase; font-size: 11px; letter-spacing: .04em; }
+/* погода: город, крупные тонкие градусы, внизу значок и описание */
+.theme-liquid .cb.wx .wl { justify-content: flex-start; }
+.theme-liquid .cb.wx .wtx { display: contents; }
+.theme-liquid .cb.wx .wcity { order: 0; font-size: 12.5px; }
+.theme-liquid .cb.wx .v { order: 1; font-size: 46px; line-height: 48px; font-weight: 200; }
+.theme-liquid .cb.wx .wdesc { order: 2; margin-top: auto; font-size: 12px; font-weight: 500; color: var(--text); }
+.theme-liquid .cb.wx .wi { width: 34px; height: 34px; }
+.theme-liquid .tile[data-h="1"] .cb.wx .v { font-size: 26px; line-height: 30px; font-weight: 300; }
+.theme-liquid .wday.now { background: none; }
+/* музыка: крупная обложка, кнопка в капсуле */
+.theme-liquid .mc-art { width: 44px; height: 44px; border-radius: 9px; }
+.theme-liquid .tile[data-h="1"] .mc-art { width: 32px; height: 32px; border-radius: 7px; }
+.theme-liquid .mc-mid { gap: 10px; }
+.theme-liquid .mc-t { font-size: 13px; }
+.theme-liquid .mc-b { width: 30px; height: 20px; border-radius: 999px; background: var(--ctl); }
+.theme-liquid .mc-bt { gap: 4px; }
+.theme-liquid .mc-pg .bar { height: 4px; }
+/* фокус */
+.theme-liquid .fz .md .v { font-weight: 300; }
+.theme-liquid .fz-ring { width: 46px; height: 46px; }
+.theme-liquid .fz-dots i { width: 6px; height: 6px; }
+
+/* Колонка, Полоска, Квадрат */
+.theme-liquid .mini.col { width: 168px; }
+.theme-liquid .mini.strip { height: 52px; }
+.theme-liquid .cr { padding: 0 13px; }
+.theme-liquid .cr .v { font-weight: 400; letter-spacing: -.02em; }
+.theme-liquid .cr .bar.lo { left: 15px; right: 15px; bottom: 4px; height: 2.5px; border-radius: 9px; }
+.theme-liquid .mini.sqr { width: 184px; }
+.theme-liquid .mini.sqr .cr { padding: 9px 9px 9px 11px; }
+.theme-liquid .mini.sqr .cr .bar.lo { left: 13px; right: 13px; }
+
+/* тревога: стекло подкрашено красным */
+.theme-liquid .alarm { background-color: color-mix(in srgb, #ff3b30 38%, transparent) !important; }
+/* карточка наведения и меню: под ними не обои, материал плотный */
 .theme-liquid #hcard, .theme-liquid #pop { border-radius: 16px; }
 .theme-liquid .hc-s { border-radius: 12px; background: var(--ctl); }

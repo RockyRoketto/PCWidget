@@ -165,7 +165,7 @@ var TILE_BUILD = {
 
   // Энергия: мощность CPU и GPU сейчас, история, набежало за день и месяц, стоимость по тарифу.
   energy: function () {
-    var el = tileBox('energy'), c = makeCell({ kind: 'graph', name: 'Энергия' });
+    var el = tileBox('energy'), c = makeCell({ kind: CFG.theme === 'liquid' ? 'net' : 'graph', name: 'Энергия' });
     el.appendChild(c.el);
     return {
       el: el, span: function () { return thinOn('energy') ? 1 : 2; },

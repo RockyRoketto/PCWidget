@@ -127,3 +127,4 @@
 .row small .bad { color: var(--hot); }
 .row .g small { margin-top: 1px; line-height: 1.35; }
 .how { margin: 8px 2px 0; }
+.tcard { text-align: center; line-height: 14px; }

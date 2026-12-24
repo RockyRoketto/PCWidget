@@ -133,7 +133,7 @@ function densityBlock() {
 function dot(attr, v, name, bg, cls) { return '<button class="tint' + (cls || '') + '" ' + attr + '="' + v + '" title="' + name + '" aria-label="' + name + '"' + (bg ? ' style="background:' + bg + '"' : '') + '></button>'; }
 function colorBlock() {
   if (CFG.theme === 'sheet' || CFG.theme === 'liquid') {
-    return label('Акцент', ' ') + '<div class="tints">' + dot('data-acc', 'win', 'Как в Windows', SYS.accent || ACCENTS[0], ' win') + '<i class="tsep"></i>' +
+    return label('Акцент', ' ') + '<div class="tints">' + (CFG.theme === 'liquid' ? dot('data-acc', 'win', 'Без цвета', '#e8ecf2', ' win') : dot('data-acc', 'win', 'Как в Windows', SYS.accent || ACCENTS[0], ' win')) + '<i class="tsep"></i>' +
       ACCENTS.map(function (c) { return dot('data-acc', c, 'Цвет ' + c, c); }).join('') +
       '<label class="tint custom" title="Свой цвет"><input type="color" data-accc aria-label="Свой цвет"></label></div>';
   }
@@ -152,7 +152,7 @@ function colorMarks(body) {
     $$('[data-acc]', body).forEach(function (x) { x.classList.toggle('on', x.dataset.acc === CFG.accent); });
     c.classList.toggle('on', own); c.style.background = own ? CFG.accent : '';
     $('[data-accc]', body).value = CFG.accent.charAt(0) === '#' ? CFG.accent : SYS.accent || ACCENTS[0];
-    name = CFG.accent === 'win' ? 'Как в Windows' : own ? 'Свой' : '';
+    name = CFG.accent === 'win' ? CFG.theme === 'liquid' ? 'Без цвета' : 'Как в Windows' : own ? 'Свой' : '';
   } else {
     $$('[data-pal]', body).forEach(function (x) { x.classList.toggle('on', x.dataset.pal === CFG.pal); });
     name = CFG.pal === 'win' ? 'Из цвета Windows' : PALS[CFG.pal][0];

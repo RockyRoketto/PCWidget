@@ -192,7 +192,7 @@ func wndProc(hwnd, m, wp, lp uintptr) uintptr {
 		// Набор мониторов изменился (при автозапуске второй монитор может появиться позже):
 		// возвращаем окно на сохранённое место, а не на то, куда его загнали при старте.
 		applySize()
-		checkWall()
+		checkWallSoon()
 		return 0
 	case wmEnterSizeMove:
 		dragging = true
@@ -235,7 +235,7 @@ func wndProc(hwnd, m, wp, lp uintptr) uintptr {
 		return 0
 	case wmSettingChange, wmDwmColorChanged:
 		sendSysIfAccent() // сменили цвет акцента Windows
-		checkWall()       // или обои
+		checkWallSoon()   // или обои
 	case wmDestroy:
 		trayRemove()
 		pPostQuitMessage.Call(0)
