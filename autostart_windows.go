@@ -7,7 +7,19 @@ import (
 	"syscall"
 
 	"golang.org/x/sys/windows"
+	"golang.org/x/sys/windows/registry"
 )
+
+// signedOnly: включена политика «повышать права только для подписанных файлов».
+func signedOnly() bool {
+	k, err := registry.OpenKey(registry.LOCAL_MACHINE, `SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System`, registry.QUERY_VALUE)
+	if err != nil {
+		return false
+	}
+	defer k.Close()
+	v, _, err := k.GetIntegerValue("ValidateAdminCodeSignatures")
+	return err == nil && v == 1
+}
 
 // runHidden запускает программу без окна консоли и ждёт завершения.
 func runHidden(name string, args ...string) error {
@@ -32,13 +44,13 @@ func currentUser() string {
 
 // createTask создаёт (или перезаписывает) задачу автозапуска для exe. Права всегда наивысшие:
 // создавать её можно только из установленной копии (см. syncAutostart), а у неё админский манифест.
-func createTask(exe string) bool {
+func createTask(exe string, atLogon bool) bool {
 	f, err := os.CreateTemp("", "pcwidget-task-*.xml")
 	if err != nil {
 		return false
 	}
 	defer os.Remove(f.Name())
-	_, err = f.Write(utf16BOM(taskXML(currentUser(), exe, true)))
+	_, err = f.Write(utf16BOM(taskXML(currentUser(), exe, true, atLogon)))
 	f.Close()
 	if err != nil {
 		return false
@@ -71,17 +83,19 @@ func syncAutostart() {
 		return
 	}
 	exe := selfExe()
-	if !app.settings.autostartEnabled() {
+	on := app.settings.autostartEnabled()
+	need, key := taskPlan(exe, on, signedOnly())
+	if !need {
 		deleteTask()
 		app.settings.AutostartKey = ""
 		app.settings.save()
 		return
 	}
-	if app.settings.AutostartKey == exe && taskExists() {
+	if app.settings.AutostartKey == key && taskExists() {
 		return
 	}
-	if createTask(exe) {
-		app.settings.AutostartKey = exe
+	if createTask(exe, on) {
+		app.settings.AutostartKey = key
 	} else {
 		app.settings.AutostartKey = ""
 	}

@@ -6,17 +6,17 @@ import (
 )
 
 func TestTaskXML(t *testing.T) {
-	x := taskXML(`PC\user&1`, `C:\Program Files\PCWidget\widget.exe`, true)
+	x := taskXML(`PC\user&1`, `C:\Program Files\PCWidget\widget.exe`, true, true)
 	for _, want := range []string{
 		"<LogonTrigger>", "<Delay>PT5S</Delay>", "HighestAvailable", "InteractiveToken",
 		"<DisallowStartIfOnBatteries>false", "<StopIfGoingOnBatteries>false", "<ExecutionTimeLimit>PT0S",
-		"IgnoreNew", `PC\user&amp;1`, `<WorkingDirectory>C:\Program Files\PCWidget</WorkingDirectory>`,
+		"Parallel", `PC\user&amp;1`, `<WorkingDirectory>C:\Program Files\PCWidget</WorkingDirectory>`,
 	} {
 		if !strings.Contains(x, want) {
 			t.Errorf("в XML нет %q", want)
 		}
 	}
-	if !strings.Contains(taskXML("u", "c:/a.exe", false), "LeastPrivilege") {
+	if !strings.Contains(taskXML("u", "c:/a.exe", false, true), "LeastPrivilege") {
 		t.Error("без админа должен быть LeastPrivilege")
 	}
 }
@@ -38,5 +38,22 @@ func TestAutostartDefault(t *testing.T) {
 	s.Autostart = &off
 	if s.autostartEnabled() {
 		t.Error("явное «выключено» должно сохраняться")
+	}
+}
+
+func TestTaskPlan(t *testing.T) {
+	need, on := taskPlan("a.exe", true, false)
+	if !need {
+		t.Error("с автозапуском задача нужна")
+	}
+	if need, _ = taskPlan("a.exe", false, false); need {
+		t.Error("без автозапуска и политики задача не нужна")
+	}
+	need, off := taskPlan("a.exe", false, true)
+	if !need || off == on {
+		t.Error("при политике подписи задача остаётся для ярлыка и пересоздаётся без входа")
+	}
+	if strings.Contains(taskXML("u", "c:/a.exe", true, false), "<Enabled>true</Enabled><UserId>") {
+		t.Error("триггер входа должен быть выключен")
 	}
 }

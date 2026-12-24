@@ -28,11 +28,22 @@ func startMenuLink(programData string) string {
 }
 
 // shortcutScript — команда PowerShell, создающая ярлык. В одинарных кавычках всё буквально,
-// кроме самой кавычки: её удваиваем.
-func shortcutScript(link, target string) string {
+// кроме самой кавычки: её удваиваем. Значок всегда берётся из самого виджета.
+func shortcutScript(link, exe, target, args string) string {
 	q := func(s string) string { return "'" + strings.ReplaceAll(s, "'", "''") + "'" }
 	return "$s=(New-Object -ComObject WScript.Shell).CreateShortcut(" + q(link) + ");" +
-		"$s.TargetPath=" + q(target) + ";$s.Description='PC Widget';$s.Save()"
+		"$s.TargetPath=" + q(target) + ";$s.Arguments=" + q(args) + ";$s.IconLocation=" + q(exe+",0") + ";" +
+		// 7 — свёрнутое окно: у schtasks иначе мелькнёт консоль.
+		"$s.WindowStyle=7;$s.Description='PC Widget';$s.Save()"
+}
+
+// shortcutTarget — что запускает значок. Политика «повышать права только подписанным» не даёт открыть
+// неподписанный exe щелчком («Сервер возвратил ссылку»), а задачу планировщика она не проверяет.
+func shortcutTarget(exe, systemRoot string, signedOnly bool) (target, args string) {
+	if !signedOnly {
+		return exe, ""
+	}
+	return filepath.Join(systemRoot, "System32", "schtasks.exe"), "/Run /TN " + taskName
 }
 
 // shouldAutoInstall: запущенный не из папки установки exe ставит себя сам.

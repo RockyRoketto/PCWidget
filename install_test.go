@@ -27,6 +27,17 @@ func TestIsInstalled(t *testing.T) {
 	}
 }
 
+func TestShortcutTarget(t *testing.T) {
+	exe := `C:\Program Files\PCWidget\widget.exe`
+	if target, args := shortcutTarget(exe, `C:\Windows`, false); target != exe || args != "" {
+		t.Errorf("обычный ярлык: %s %s", target, args)
+	}
+	target, args := shortcutTarget(exe, `C:\Windows`, true)
+	if target != `C:\Windows\System32\schtasks.exe` || args != "/Run /TN PCWidget" {
+		t.Errorf("ярлык через задачу: %s %s", target, args)
+	}
+}
+
 func TestCliMode(t *testing.T) {
 	if cliMode([]string{"--install"}) != "install" || cliMode([]string{"x", "--UNINSTALL"}) != "uninstall" || cliMode(nil) != "" {
 		t.Error("cliMode разбирает аргументы неверно")
@@ -34,7 +45,8 @@ func TestCliMode(t *testing.T) {
 }
 
 func TestShortcutScript(t *testing.T) {
-	s := shortcutScript(`C:\a\it's.lnk`, `C:\Program Files\PCWidget\widget.exe`)
+	exe := `C:\Program Files\PCWidget\widget.exe`
+	s := shortcutScript(`C:\a\it's.lnk`, exe, exe, "")
 	if !strings.Contains(s, `CreateShortcut('C:\a\it''s.lnk')`) || !strings.Contains(s, `$s.TargetPath='C:\Program Files\PCWidget\widget.exe'`) {
 		t.Errorf("команда ярлыка: %s", s)
 	}

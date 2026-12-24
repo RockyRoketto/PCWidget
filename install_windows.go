@@ -140,8 +140,9 @@ func runInstall() {
 		}
 		p.say(tr("Добавляю в меню «Пуск» и список программ…"))
 		writeUninstallEntry(dst)
+		target, args := shortcutTarget(dst, os.Getenv("SystemRoot"), signedOnly())
 		if err := runHidden("powershell.exe", "-NoProfile", "-NonInteractive", "-Command",
-			shortcutScript(startMenuLink(os.Getenv("ProgramData")), dst)); err != nil {
+			shortcutScript(startMenuLink(os.Getenv("ProgramData")), dst, target, args)); err != nil {
 			logf("ярлык в меню «Пуск»: %v", err) // без ярлыка виджет всё равно работает
 		}
 		return nil
