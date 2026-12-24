@@ -47,9 +47,9 @@ Only what you need: any tile can be turned on, hidden or moved. An enabled tile 
 
 ### Looks
 
-Seven themes, each in light, dark and "follow Windows".
+Eight themes, each in light, dark and "follow Windows".
 
-- Sheet (glass), Gauge (segmented scales), Fill (color gradient), LCD (segmented digits), Oscilloscope, Blueprint, Pixels. Any tile can have its own color.
+- Sheet (glass), Gauge (segmented scales), Fill (color gradient), LCD (segmented digits), Oscilloscope, Blueprint, Pixels, Liquid Glass (clear cards that refract the wallpaper). Any tile can have its own color.
 - Modes: Panel, Wide, Column, Strip, Square. You choose the mode and size.
 - Drag tiles with the mouse, make them half or full width; some can also be thin.
 - The widget snaps to screen edges, screen center lines and window edges.

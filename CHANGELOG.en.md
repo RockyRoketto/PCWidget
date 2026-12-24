@@ -2,6 +2,11 @@
 
 [Русский](CHANGELOG.md)
 
+## 1.7.0
+
+- New Liquid Glass theme: clear cards refract your desktop wallpaper, and tiles look like macOS widgets.
+- Weather animation in the new theme: sky, clouds and sun in the spirit of Apple Weather.
+
 ## 1.6.0
 
 - English interface. It follows the Windows language and can be switched in Settings → System → Language.
